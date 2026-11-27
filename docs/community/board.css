@@ -96,6 +96,8 @@
 .community-view .article-byline { margin-top: 7px; }
 .community-view .inline-actions { display: flex; align-items: center; gap: 8px; }
 .community-view .article-body { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 17px; min-height: 100px; }
+.community-view .post-image { display: block; width: fit-content; max-width: 100%; margin: 8px 0; }
+.community-view .post-image img { display: block; max-width: 100%; max-height: min(65dvh, 560px); object-fit: contain; border: 1px solid var(--line); border-radius: 10px; }
 .community-view .comments { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
 .community-view .comments h3 { font-size: 16px; }
 .community-view .comment { padding-block: 11px; border-bottom: 1px solid var(--line); }

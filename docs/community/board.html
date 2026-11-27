@@ -62,7 +62,8 @@
       <header class="modal-head"><h2 id="editor-title">글쓰기</h2><button class="close" type="button" data-close aria-label="닫기">×</button></header>
       <label>분류<select name="category" required><option value="tips">팁·공략</option><option value="questions">질문·답변</option><option value="share">자유 공유</option></select></label>
       <label>제목<input name="title" required minlength="2" maxlength="80" autofocus></label>
-      <label>내용<textarea name="body" required maxlength="4000" rows="8"></textarea></label>
+      <label>내용<textarea name="body" required maxlength="4000" rows="8" aria-describedby="post-image-hint"></textarea></label>
+      <p id="post-image-hint" class="hint">JPG·PNG·GIF·WebP·AVIF의 HTTPS 이미지 주소를 붙여 넣으면 본문에 표시됩니다.</p>
       <p class="form-error" role="alert"></p>
       <footer class="modal-actions"><button class="btn" type="button" data-close>취소</button><button class="btn primary" type="submit">등록</button></footer>
     </form>
@@ -72,7 +73,7 @@
     <header class="modal-head"><span class="pill" id="article-category"></span><button class="close" type="button" data-close aria-label="닫기" autofocus>×</button></header>
     <h2 id="article-title"></h2>
     <div class="article-byline"><p id="article-meta" class="hint"></p><div class="inline-actions"><button class="quiet" id="edit" type="button" hidden>수정</button><button class="quiet danger" id="delete" type="button" hidden>삭제</button></div></div>
-    <p class="article-body" id="article-body"></p>
+    <div class="article-body" id="article-body"></div>
     <section class="comments" aria-labelledby="comments-title">
       <h3 id="comments-title">댓글</h3>
       <p class="hint" id="comments-status" role="status"></p>

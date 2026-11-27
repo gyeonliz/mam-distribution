@@ -20,6 +20,45 @@ function add(parent, tag, value = "", className = "") {
   return node;
 }
 
+function postParts(body) {
+  const parts = [];
+  let end = 0;
+  for (const match of body.matchAll(/https:\/\/[^\s<>"'`]+/gi)) {
+    const address = match[0].replace(/[),.;!?}\]、。！？]+$/u, "");
+    let url;
+    try { url = new URL(address); } catch { continue; }
+    if (url.username || url.password || !/\.(?:png|jpe?g|gif|webp|avif)$/i.test(url.pathname)) continue;
+    parts.push(body.slice(end, match.index), url);
+    end = match.index + address.length;
+  }
+  parts.push(body.slice(end));
+  return parts;
+}
+
+function renderPostBody(parent, body) {
+  parent.replaceChildren();
+  for (const part of postParts(body)) {
+    if (typeof part === "string") {
+      parent.append(part);
+      continue;
+    }
+    const link = add(parent, "a", "", "post-image");
+    link.href = part.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", "이미지 원본 열기");
+    const image = add(link, "img");
+    image.alt = "게시글 첨부 이미지";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.referrerPolicy = "no-referrer";
+    image.addEventListener("error", () => {
+      link.textContent = "이미지를 불러오지 못했습니다. 원본 열기";
+    }, { once: true });
+    image.src = part.href;
+  }
+}
+
 function time(parent, timestamp) {
   const date = timestamp?.toDate();
   if (!date) return;
@@ -141,7 +180,8 @@ function renderPost(item) {
   const info = add(link, "div", "", "post-info");
   add(info, "b", item.authorName);
   time(info, item.createdAt);
-  add(link, "p", item.body.replace(/\s+/g, " "), "excerpt");
+  const summary = postParts(item.body).filter((part) => typeof part === "string").join(" ").replace(/\s+/g, " ").trim();
+  add(link, "p", summary || "이미지가 있는 글", "excerpt");
 }
 
 function status(text, error = false) {
@@ -195,7 +235,7 @@ async function openPost(id) {
     state.article = item;
     category(el("article-category"), item.category);
     el("article-title").textContent = item.title;
-    el("article-body").textContent = item.body;
+    renderPostBody(el("article-body"), item.body);
     const meta = el("article-meta");
     meta.textContent = item.authorName + " · ";
     time(meta, item.createdAt);
