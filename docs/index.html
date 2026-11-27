@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M&amp;M 가이드북</title>
+<meta name="description" content="M&amp;M 오픈베타 서버의 플레이어 가이드북">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --surface-2:#f0f2f5; --border:#dde1e7;
+  --text:#1d2330; --muted:#5f6878; --accent:#2f6fde; --accent-soft:#e6eefc;
+  --warn:#b5530f; --warn-bg:#fdf1e6; --warn-line:#f0b27a;
+  --tip:#1f7a4d; --tip-bg:#e7f5ee; --tip-line:#86cfa9;
+  --gold:#b07a00; --green:#2a8a4a; --mech:#2f6fde; --magic:#8a4fd1;
+  --code-bg:#eef1f5; --shadow:0 1px 2px rgba(20,30,50,.06),0 2px 8px rgba(20,30,50,.05);
+  --svg-box:#ffffff; --svg-box2:#f0f4fb; --svg-line:#9aa6b8; --svg-text:#1d2330; --svg-sub:#5f6878;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171c; --surface:#1b1f26; --surface-2:#222731; --border:#2f3541;
+    --text:#e6e9ef; --muted:#9aa3b2; --accent:#6ea0ff; --accent-soft:#1f2b44;
+    --warn:#f0a35e; --warn-bg:#2c2219; --warn-line:#7a4a22;
+    --tip:#6fd3a0; --tip-bg:#17291f; --tip-line:#2c6a4a;
+    --gold:#e8b84a; --green:#5fcf85; --mech:#6ea0ff; --magic:#b48cf0;
+    --code-bg:#262c37; --shadow:0 1px 2px rgba(0,0,0,.3);
+    --svg-box:#1f242d; --svg-box2:#232c3b; --svg-line:#6b7588; --svg-text:#e6e9ef; --svg-sub:#9aa3b2;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171c; --surface:#1b1f26; --surface-2:#222731; --border:#2f3541;
+  --text:#e6e9ef; --muted:#9aa3b2; --accent:#6ea0ff; --accent-soft:#1f2b44;
+  --warn:#f0a35e; --warn-bg:#2c2219; --warn-line:#7a4a22;
+  --tip:#6fd3a0; --tip-bg:#17291f; --tip-line:#2c6a4a;
+  --gold:#e8b84a; --green:#5fcf85; --mech:#6ea0ff; --magic:#b48cf0;
+  --code-bg:#262c37; --shadow:0 1px 2px rgba(0,0,0,.3);
+  --svg-box:#1f242d; --svg-box2:#232c3b; --svg-line:#6b7588; --svg-text:#e6e9ef; --svg-sub:#9aa3b2;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--code-bg);padding:1px 6px;border-radius:5px;font-size:.92em;font-family:ui-monospace,Consolas,"D2Coding",monospace;overflow-wrap:anywhere}
+button{font:inherit;color:inherit}
+
+/* header */
+.hd{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--border)}
+.hd-in{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;color:var(--text);white-space:nowrap}
+.logo:hover{text-decoration:none}
+.logo-mark{min-width:28px;padding:0 6px;height:28px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.search{position:relative;flex:1;max-width:460px;margin-left:auto}
+.search input{width:100%;height:38px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--text);padding:0 12px 0 34px;font:inherit;font-size:14px}
+.search input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.search svg{position:absolute;left:10px;top:11px;width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:2}
+.sr{position:absolute;left:0;right:0;top:44px;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);max-height:60vh;overflow:auto;display:none}
+.sr.on{display:block}
+.sr a{display:block;padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text)}
+.sr a:last-child{border-bottom:0}
+.sr a:hover,.sr a.sel{background:var(--accent-soft);text-decoration:none}
+.sr b{display:block;font-size:14px}
+.sr span{display:block;font-size:12.5px;color:var(--muted);line-height:1.5}
+.sr mark{background:transparent;color:var(--accent);font-weight:700}
+.sr .none{padding:12px;color:var(--muted);font-size:13px}
+.ibtn{width:38px;height:38px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);display:grid;place-items:center;cursor:pointer;flex:none}
+.ibtn svg{width:18px;height:18px;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round}
+.menu-btn{display:none}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+.side{position:sticky;top:59px;height:calc(100vh - 59px);overflow:auto;padding:18px 12px 40px 16px;border-right:1px solid var(--border)}
+.side h2{font-size:13px;color:var(--muted);margin:0 0 8px 6px;font-weight:500}
+.bundle{margin:16px 0 6px 6px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--accent)}
+.side details{margin:2px 0}
+.side summary{list-style:none;cursor:pointer;padding:6px 8px;border-radius:7px;font-weight:500;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.side summary::-webkit-details-marker{display:none}
+.side summary:after{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+.side details[open] summary:after{transform:rotate(45deg)}
+.side summary:hover{background:var(--surface-2)}
+.side .lk{display:block;padding:5px 8px 5px 20px;font-size:13.5px;color:var(--muted);border-radius:7px}
+.side .lk:hover{background:var(--surface-2);color:var(--text);text-decoration:none}
+.side .lk.on{background:var(--accent-soft);color:var(--accent);font-weight:500}
+.side .cat-lk{display:block;padding:4px 8px 4px 20px;font-size:12.5px;color:var(--muted)}
+.scrim{display:none}
+main{min-width:0;padding:24px 32px 60px}
+.doc{max-width:860px}
+
+/* common */
+.crumb{font-size:13px;color:var(--muted);margin-bottom:6px}
+.crumb a{color:var(--muted)}
+.crumb i{font-style:normal;margin:0 6px;opacity:.6}
+h1{font-size:28px;line-height:1.35;margin:4px 0 8px}
+.lead{color:var(--muted);margin:0 0 20px}
+h3{font-size:20px;margin:34px 0 10px;padding-top:4px;scroll-margin-top:72px}
+h3 .n{color:var(--accent);margin-right:6px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:3px 0}
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:16px 0 8px}
+.toc b{display:block;font-size:14px;margin-bottom:4px}
+.toc ol{margin:0;padding-left:20px;font-size:14px}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+th{background:var(--surface-2);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap}
+.tbl.wrap1 td:first-child{white-space:normal;min-width:110px}
+.call{border:1px solid;border-left-width:4px;border-radius:10px;padding:10px 14px;margin:14px 0;font-size:14.5px}
+.call-h{font-weight:700;font-size:13px;margin-bottom:2px}
+.call.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+.call.warn .call-h{color:var(--warn)}
+.call.tip{background:var(--tip-bg);border-color:var(--tip-line)}
+.call.tip .call-h{color:var(--tip)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}
+.pn a{display:block;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:12px 16px;color:var(--text)}
+.pn a:hover{border-color:var(--accent);text-decoration:none}
+.pn small{display:block;color:var(--muted);font-size:12px}
+.pn .nx{text-align:right;grid-column:2}
+.chk{color:var(--muted);font-size:13px}
+.pre{background:var(--code-bg);border-radius:10px;padding:12px 14px;font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+
+/* home & cards */
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px}
+.hero h1{margin-top:0}
+.sec-t{font-size:18px;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;color:var(--text);box-shadow:var(--shadow)}
+.card:hover{border-color:var(--accent);text-decoration:none}
+.card .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:10px;background:var(--accent-soft);color:var(--accent)}
+.card b{display:block;font-size:15.5px;margin-bottom:3px}
+.card span{display:block;font-size:13px;color:var(--muted);line-height:1.55}
+.card em{display:inline-block;margin-top:10px;font-style:normal;font-size:12px;color:var(--accent);font-weight:500}
+.key .ic{background:var(--accent);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:13.5px;color:var(--text)}
+.chip:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.bdl{font-size:13px;color:var(--accent);font-weight:700;margin:22px 0 8px}
+
+/* figures */
+.fig{margin:14px 0;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}
+.fig svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.fig figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+svg .bx{fill:var(--svg-box);stroke:var(--svg-line);stroke-width:1.2}
+svg .bx2{fill:var(--svg-box2);stroke:var(--svg-line);stroke-width:1.2}
+svg .bxa{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+svg .bxd{fill:none;stroke:var(--svg-line);stroke-width:1.2;stroke-dasharray:5 4}
+svg .ln{stroke:var(--svg-line);stroke-width:1.6;fill:none}
+svg .ah{fill:var(--svg-line)}
+svg .t{fill:var(--svg-text);font-size:14px;font-weight:700;font-family:"Noto Sans KR",sans-serif}
+svg .s{fill:var(--svg-sub);font-size:12px;font-family:"Noto Sans KR",sans-serif}
+svg .sm{fill:var(--svg-sub);font-size:11px;font-family:"Noto Sans KR",sans-serif}
+svg .acc{fill:var(--accent)}
+svg .sega{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1}
+svg .segb{fill:var(--svg-box2);stroke:var(--magic);stroke-width:1}
+svg .zone{fill:var(--tip-bg);stroke:var(--green);stroke-width:1.6;stroke-dasharray:6 4}
+svg .dot-me{fill:var(--accent)}
+svg .dot-in{fill:var(--green)}
+svg .dot-out{fill:var(--gold)}
+svg .tg{fill:var(--green);font-size:12px;font-weight:700;font-family:"Noto Sans KR",sans-serif}
+svg .to{fill:var(--gold);font-size:12px;font-weight:700;font-family:"Noto Sans KR",sans-serif}
+
+.foot{color:var(--muted);font-size:12.5px;border-top:1px solid var(--border);margin-top:48px;padding-top:14px}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .menu-btn{display:grid}
+  .side{position:fixed;top:0;left:0;bottom:0;height:100vh;width:min(300px,86vw);background:var(--surface);z-index:50;transform:translateX(-102%);transition:transform .2s;border-right:1px solid var(--border);padding-top:20px}
+  body.nav-open .side{transform:none}
+  body.nav-open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40}
+  main{padding:20px 16px 48px}
+}
+@media (max-width:640px){
+  .hd-in{flex-wrap:wrap;gap:8px;padding:8px 16px}
+  .search{order:5;flex-basis:100%;max-width:none;margin-left:0}
+  .tools{margin-left:auto}
+  h1{font-size:23px}
+  h3{font-size:18px}
+  .hero{padding:18px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .pn{grid-template-columns:minmax(0,1fr)}
+  .pn .nx{grid-column:1}
+  .side{top:0}
+}
+</style>
+
+
+<header class="hd">
+  <div class="hd-in">
+    <button class="ibtn menu-btn" id="menuBtn" aria-label="전체 메뉴 열기"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="logo" href="#home"><span class="logo-mark">M&amp;M</span>M&amp;M 가이드북</a>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="가이드 검색 (예: 진열대, 역마, 성장)" autocomplete="off" aria-label="가이드 검색">
+      <div class="sr" id="sr"></div>
+    </div>
+    <div class="tools"><button class="ibtn" id="themeBtn" aria-label="밝게/어둡게 바꾸기"><svg viewBox="0 0 24 24" id="themeIco"></svg></button></div>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="side" id="side" aria-label="전체 메뉴"></nav>
+  <div class="scrim" id="scrim"></div>
+  <main id="main"><div class="doc" id="doc"></div></main>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- 작은 도우미 ---------- */
+const T = (head, rows, cls) => '<div class="tbl'+(cls?' '+cls:'')+'"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const W = t => '<div class="call warn"><div class="call-h">주의</div><div>'+t+'</div></div>';
+const TIP = t => '<div class="call tip"><div class="call-h">TIP</div><div>'+t+'</div></div>';
+const C = s => '<code>'+s+'</code>';
+const UL = a => '<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const OL = a => '<ol>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+const L = (id, t) => '<a href="#'+id+'">'+t+'</a>';
+const CHECK = '<span class="chk">(운영진 확인 중)</span>';
+
+/* ---------- 분류 ---------- */
+const CATS = [
+  {id:'start', b:'시스템', name:'시작하기', ic:'시', desc:'서버 정보, 접속, 조작, 첫날 할 일', pages:['server-info','connect','controls','first-steps','report']},
+  {id:'basics', b:'시스템', name:'기본 시스템', ic:'기', desc:'메뉴·HUD, 채팅, 도움말, 우편·은행', pages:['menu-hud','chat','help-commands','mail-bank']},
+  {id:'economy', b:'시스템', name:'경제', ic:'경', desc:'지갑과 상점, 유저 간 거래·진열대·의뢰', pages:['wallet-shop','trade','stand','bounty']},
+  {id:'growth', b:'시스템', name:'성장', ic:'성', desc:'경험치와 /성장, 분야 단계와 진영, 승급 시험', pages:['growth-xp','stages','exam']},
+  {id:'travel', b:'시스템', name:'이동', ic:'이', desc:'역마, 텔레포트, 선착장', pages:['horse','teleport','harbor']},
+  {id:'commands', b:'시스템', name:'명령어 목록', ic:'명', desc:'일반 유저용 안내 명령', pages:['user-commands']},
+  {id:'structure', b:'시스템', name:'서버 구조', ic:'구', desc:'배포·성장·경제·채팅 흐름을 그림으로', pages:['structure']},
+  {id:'field', b:'컨텐츠', name:'필드 사냥', ic:'필', desc:'사냥터, 몹 레벨, 정예·특별 개체, 필드 보스', pages:['hunting-grounds','mob-levels','elite-special','field-boss']},
+  {id:'life', b:'컨텐츠', name:'생활', ic:'생', desc:'농사·요리, 채광', pages:['farming-cooking','mining']},
+  {id:'tech', b:'컨텐츠', name:'기계', ic:'계', desc:'GregTech, AE2', pages:['tech']},
+  {id:'magic', b:'컨텐츠', name:'마법', ic:'마', desc:'Ars Nouveau, Iron\'s Spells, Botania 등', pages:['magic']},
+  {id:'combat', b:'컨텐츠', name:'전투 무기', ic:'전', desc:'총기, 검, 무기 티어', pages:['weapons']}
+];
+
+/* ---------- 문서 ---------- */
+const P = {};
+function page(id, title, desc, secs){ P[id] = {id, title, desc, secs}; }
+
+/* ===== 시작하기 ===== */
+page('server-info','서버 정보·규칙','M&M 오픈베타가 어떤 서버인지, 꼭 지켜야 할 규칙은 무엇인지 정리했습니다.',[
+ ['서버 한눈에', T(['항목','내용'],[
+   ['서버','M&M 오픈베타'],
+   ['게임 버전','Minecraft Java Edition 1.20.1'],
+   ['모드 로더','Forge 47.4.29'],
+   ['Java','64비트 Java 17'],
+   ['런처','Prism Launcher'],
+   ['모드팩','통합 JAR mam-modpack-0.9.4 (모드 83개 내장)'],
+   ['서버 주소','접속 공지에 적힌 주소를 그대로 쓰세요']
+ ]) + '<p>M&M에서는 친구와 같은 사냥터에서 출발해도 한 명은 공장을 짓고, 한 명은 마법을 배우고, 또 한 명은 농사와 요리로 번 골드로 장비를 맞출 수 있습니다.</p>'],
+ ['이번 베타에서 알고 싶은 것', '<p>처음 온 분이 원하는 방식으로 성장할 수 있는지, 플레이한 만큼 보상이 돌아오는지를 보고 있습니다. 길을 몰라 진행을 포기한 순간이 있었다면 그것도 알려 주세요. 방법은 '+L('report','제보하는 법')+'에 있습니다.</p>'],
+ ['서버 규칙', UL([
+   C('/법전')+'으로 서버 규칙 책을 받을 수 있습니다.',
+   C('/제재사례')+'에서 공개된 제재 사례를 볼 수 있습니다.',
+   '아이템·골드가 복제되는 방법을 찾았다면 쓰거나 남에게 넘기지 말고 운영진에게 비공개로 알려 주세요.',
+   '골드만 빠져나가는 결제 오류나 물품 손실은 한 번 겪었을 때 바로 알려 주세요. 확인하려고 되풀이할 필요는 없습니다.',
+   '겉날개는 모든 단계에서 착용과 활공이 막혀 있습니다.'
+ ]) + W('복제로 생긴 물품과 골드는 사용하거나 넘기지 마세요. 따라 할 수 있는 방법은 공개 채널이 아니라 운영진에게 따로 보내 주세요.')],
+ ['사망과 회수', UL([
+   '일반 사망 때 지갑 골드와 손실 대상 물품의 기본 손실률은 50%입니다. 낱개 물품은 확률로 처리될 수 있습니다.',
+   '장비·도구·은행 잔액·성장 기록은 보호됩니다.',
+   '남긴 전리품은 서버가 켜져 있는 시간 기준으로 20분 동안 회수할 수 있습니다.'
+ ]) + TIP('큰돈은 지갑에 두지 말고 은행에 넣어 두세요. 은행 잔액은 사망해도 줄지 않습니다. '+L('mail-bank','우편·은행')+' 참고.') + '<p>보호 대상이 사라지거나 손실이 두 번 정산되면 바로 알려 주세요.</p>'],
+ ['신규 보호', '<p>처음 들어온 유저에게는 신규 보호가 걸립니다. '+C('/신규보호')+'로 상태를 보고, '+C('/신규보호 해제')+'로 직접 끌 수 있습니다. 보호 시간과 범위는 명령 화면에서 확인하세요. '+CHECK+'</p>']
+]);
+
+page('connect','접속 방법 (Prism)','Prism Launcher로 M&M 모드팩을 설치하고 서버에 들어가는 순서입니다.',[
+ ['준비물', UL(['PC','Minecraft Java Edition을 플레이할 수 있는 Microsoft 계정','운영진이 공지한 유저용 모드팩 ZIP'])],
+ ['1. Prism Launcher 설치', '<p>공식 사이트(prismlauncher.org)에서 운영체제에 맞는 버전을 받으세요. 실행한 뒤 오른쪽 위 <b>계정 → 계정 관리 → Microsoft 추가</b>를 눌러 마인크래프트 계정으로 로그인합니다.</p>'],
+ ['2. 모드팩 가져오기', '<p>유저용 ZIP을 내려받고 <b>압축을 풀지 말고</b> 그대로 둡니다. Prism에서 <b>인스턴스 추가 → 가져오기 → 찾아보기</b>를 눌러 ZIP을 고릅니다. 가져오기가 끝나면 목록에 M&M 인스턴스가 생깁니다.</p>' + W('이번 판(0.9.4)의 ZIP 파일 이름과 인스턴스 이름은 접속 공지를 따르세요. 예전 RC3 때 파일은 <code>MAM_RC3_FairPlay_Prism_Client_Fix1.zip</code>이었습니다. '+CHECK)],
+ ['3. 메모리 확인', '<p>새로 가져온 M&M에는 최대 메모리 6GiB(6144 MiB)가 자동으로 들어갑니다. 예전에 설치한 분은 게임을 끈 뒤 <b>M&M 우클릭 → 편집 → 설정 → Java → 메모리</b>에서 최대값을 <b>6144 MiB</b>로 바꿔 주세요.</p>' + TIP('예전 안내의 4GiB는 지난 값입니다. 지금 기준은 6GiB입니다.')],
+ ['4. 실행과 접속', OL([
+   'M&M 아이콘을 더블클릭합니다. 첫 실행 때는 게임 파일과 Forge를 내려받으니 메인 메뉴가 뜰 때까지 기다립니다.',
+   '<b>멀티플레이 → 서버 추가</b>를 누릅니다.',
+   '서버 이름에 <code>M&amp;M</code>, 서버 주소에 공지의 주소를 붙여 넣습니다.',
+   '<b>완료 → M&M → 서버 접속</b>. 다음부터는 저장된 M&M을 더블클릭하면 됩니다.'
+ ])],
+ ['막힐 때', T(['증상','해결'],[
+   ['Java 버전 오류','Prism <b>설정 → Java</b>에서 Java 자동 감지와 Mojang Java 자동 다운로드를 켜고 다시 실행합니다.'],
+   ['모드 버전이 다르다고 나옴','공지에 적힌 이름의 M&M 인스턴스로 실행했는지 확인합니다.'],
+   ['그래도 안 됨','오류 문구가 보이는 화면, 게임 닉네임, 시도한 시각을 운영진에게 보냅니다.']
+ ],'wrap1')],
+ ['클라이언트에 들어 있는 것', '<p>클라이언트는 서버와 <b>같은 통합 JAR</b>에 Xaero 미니맵 Fair Play 24.2.0을 별도 JAR로 더한 구성입니다. 엑스레이 방지나 WorldEdit 같은 서버 전용 모드는 따로 설치하지 않아도 됩니다. 전체 그림은 '+L('structure','서버 구조 한눈에 보기')+'에 있습니다.</p>']
+]);
+
+page('controls','조작 단축키','M&M에서 새로 쓰는 키와 화면 버튼을 모았습니다.',[
+ ['기본 단축키', T(['키','하는 일'],[
+   ['Shift+F','메인 메뉴를 엽니다. '+C('/메뉴')+'와 같습니다.'],
+   ['K','성장 상태창을 엽니다. '+C('/성장')+'과 같습니다.'],
+   ['R','상자 화면에서 정리합니다. 자세한 동작은 아래에 있습니다.'],
+ ])],
+ ['상자 정리', '<p>상자·큰 상자·통·셜커 상자를 열면 <b>정리</b> 버튼이 두 개 생깁니다.</p>' + T(['버튼·키','정리하는 곳'],[
+   ['위쪽 정리 버튼','상자 안'],
+   ['아래쪽 정리 버튼','내 가방 (단축바는 빼고)'],
+   ['R','상자 안. 마우스가 내 가방 칸 위에 있으면 내 가방'],
+   ['다른 화면에서 R','내 가방']
+ ]) + '<p>같은 종류끼리 모아 묶고 순서대로 늘어놓습니다. 개수는 바뀌지 않습니다.</p>' + TIP('마우스로 아이템을 집고 있는 동안에는 정리되지 않습니다. 검색칸에 글을 쓰는 중이면 R은 그냥 글자로 입력됩니다.')],
+ ['레시피 테마 버튼', '<p>인벤토리나 제작대를 열면 화면 왼쪽에 테마 버튼이 세로로 붙습니다. 누르면 EMI 레시피 목록이 그 묶음으로 걸러집니다.</p>' + T(['버튼','보여 주는 것'],[
+   ['전체','검색을 비웁니다'],
+   ['기계','GregTech, AE2, ExtendedAE, Torchmaster'],
+   ['마법','Ars Nouveau, Iron\'s Spells, Botania, Blood Magic, Occultism, Mahou Tsukai'],
+   ['광물','광석, 원석, 주괴, 보석, 저장 블록'],
+   ['농사·요리','Farmer\'s Delight, Croptopia, Brewin\' 계열, 작물·씨앗'],
+   ['전투','Scorched Guns, Simply Swords 등 총기·검'],
+   ['모험','Alex\'s 계열, Ice and Fire, Cataclysm, Mowzie\'s, 던전 모드'],
+   ['꾸미기','Supplementaries, Amendments, 판자·계단']
+ ],'wrap1') + TIP('GUI 배율이 커서 인벤토리 왼쪽에 자리가 모자라면 버튼이 나오지 않습니다. 버튼이 안 보이면 GUI 배율을 한 단계 낮춰 보세요.')],
+ ['한글 입력기 켠 채로 움직이기', '<p>Windows에서는 입력기가 한글 상태여도 이동과 단축키가 그대로 듣습니다. 채팅·표지판·책·검색칸에 커서가 들어가면 한글 입력이 그대로 됩니다. 한/영 상태는 건드리지 않습니다.</p>'],
+ ['키 바꾸기', '<p>K, R은 <b>설정 → 조작 → 키 설정</b>에서 다른 키로 바꿀 수 있습니다. M&M 항목 아래에 있습니다.</p>']
+]);
+
+page('first-steps','처음 하는 일','첫 접속 뒤 순서대로 따라 하면 되는 체크리스트입니다.',[
+ ['시작 물품 확인', '<p>계정마다 한 번 아래 물품을 받습니다.</p>' + T(['물품','수량'],[
+   ['돌검·돌곡괭이·돌도끼·돌삽','각 1개'],
+   ['가죽 방어구','한 벌'],
+   ['빵','64개'],
+   ['횃불','64개'],
+   ['지원금','2,000G']
+ ]) + W('빠진 물품이 있거나, 재접속했더니 두 번 받았다면 제보해 주세요. 첫 접속 직후 '+C('/지원금')+'의 지급 누계가 0G라면 닉네임·접속 시각·시작 물품 수령 여부를 함께 알려 주세요.')],
+ ['첫날 순서', OL([
+   C('/메뉴')+' 또는 Shift+F로 기본 메뉴를 엽니다.',
+   C('/지원금')+'으로 지원금 잔액과 지급 누계를 봅니다.',
+   C('/상점')+'으로 공식 상점을 둘러봅니다.',
+   C('/성장 상태')+' 또는 K로 전투·생활 경험치를 확인합니다.',
+   C('/채팅')+'으로 내 채팅이 전체로 가는지 지역으로 가는지 봅니다.',
+   C('/퀘스트')+'에서 일간·주간 퀘스트를 받습니다.',
+   '가까운 사냥터로 나가 봅니다. '+L('hunting-grounds','사냥터')+' 참고.'
+ ])],
+ ['자원은 어디서', '<p>이 서버는 그렉텍 설정이라 바닐라 광물이 나오지 않습니다. 광석은 그렉텍 광맥에서 찾습니다. 초반 기초 재료는 공식 상점과 사냥터 드롭으로도 마련할 수 있습니다. '+L('mining','채광')+' 참고.</p>'],
+ ['분야 고르기', '<p>기계는 기초 생산부터, 마법은 기초 활용부터 시작합니다. 원하는 분야부터 하고 언제든 바꿔도 진행은 유지됩니다. MV를 마칠 때까지는 기계와 마법을 함께 키울 수 있습니다. '+L('stages','분야 단계·진영')+' 참고.</p>'],
+ ['다시 보고 싶을 때', '<p>첫 접속 안내는 '+C('/안내')+'로 다시 열 수 있습니다.</p>']
+]);
+
+page('report','제보하는 법','버그와 밸런스 의견을 어디에 어떻게 남기면 되는지 정리했습니다.',[
+ ['어디에 남기나', '<p>디스코드 <b>건의사항 및 피드백</b> 채널에 남겨 주세요. 버그인지 밸런스인지 몰라도 괜찮습니다. 스크린샷이나 영상이 없어도 접수합니다.</p>'],
+ ['바로 불러야 하는 경우', UL([
+   '여러 사람이 동시에 튕길 때',
+   '특정 장소에 들어간 뒤 접속할 때마다 튕길 때',
+   '골드만 결제되고 물건이 오지 않을 때',
+   '아이템·골드가 복제되거나 사라질 때'
+ ]) + '<p>접속 오류라면 쓰고 있는 모드팩 버전과 마지막 오류 문구도 함께 보내 주세요.</p>'],
+ ['버그와 밸런스 구분', T(['종류','예'],[
+   ['버그','조건을 갖추고 탄약까지 넣었는데 입문 머스킷이 잠김. 마법 LV를 달성했는데 미사일 II에 티어 부족 메시지. 상점의 최종 정산액과 실제 입금액이 다름.'],
+   ['밸런스','정상 작동하지만 같은 단계 다른 선택지보다 사냥 시간이나 유지비가 크게 벌어짐. 정산은 맞는데 품에 비해 가격이 너무 낮음.']
+ ],'wrap1') + TIP('밸런스 의견에는 같은 종류·레벨의 몹을 잡는 데 몇 발, 몇 타, 몇 번 시전했는지 적어 주세요. "비싸요"에 무엇을 몇 개 사서 얼마 동안 썼는지 한 줄만 더해도 조정에 큰 도움이 됩니다.')],
+ ['제보 양식', '<div class="pre">[긴급 / 버그 / 밸런스 / 잘 모르겠음] 한 줄 제목\n게임 닉네임 · 발생 시각(한국 시간)\n장소 또는 좌표 · 관련 몹/아이템/주문\n내가 한 행동 → 기대한 결과 → 실제 결과\n기억나는 수치나 화면 문구 · 혼자/파티 여부</div><p>예: 21시 10분쯤 생존에서 다 익은 사과 잎 한 칸을 빈손으로 우클릭했습니다. 사과는 들어왔는데 '+C('/성장 상태')+'의 생활 XP는 수확 전후 모두 3.50이었습니다.</p>'],
+ ['이미 알고 있는 것', UL([
+   '먼바다에 오래 있으면 자동으로 돌려보내는 기능은 이번에 넣지 않았습니다.',
+   '마법 미사일 VII이 일부 야생 몹에게 의도보다 약하게 들어갑니다.',
+   '대마법사 마도서에서 투사체 → 피해 → 증폭 → 증폭 조합이 막힙니다.'
+ ]) + '<p>위 현상은 따로 재현하지 않아도 됩니다. 입문 주문까지 막히거나 다른 주문에서 비슷한 일이 생기면 알려 주세요.</p>'],
+ ['승급 시험 신청', '<p>시험 신청도 같은 채널에서 받습니다. '+L('exam','승급 시험')+' 참고.</p>']
+]);
+
+/* ===== 기본 시스템 ===== */
+page('menu-hud','메뉴·HUD','기본 메뉴, 화면 정보, 안내 화면과 퀘스트를 여는 법입니다.',[
+ ['메인 메뉴', '<p>Shift+F 또는 '+C('/메뉴')+'로 엽니다. 처음 오셨다면 여기서 시작하면 됩니다.</p>'],
+ ['HUD', '<p>화면 구석의 HUD에 지갑 잔액이 보입니다. 결제는 지갑에서 빠져나가니 큰 거래 전에 한 번 확인하세요.</p>' + TIP('HUD 장식에 글자가 가려지거나 GUI 배율을 바꾼 뒤 메뉴 비율이 이상하면 배율 값과 함께 제보해 주세요.')],
+ ['명령으로 여는 화면', T(['명령어','설명'],[
+   [C('/메뉴'),'메인 메뉴 (Shift+F와 같음)'],
+   [C('/안내'),'첫 접속 안내 화면을 다시 엽니다'],
+   [C('/퀘스트'),'일간·주간 퀘스트 창'],
+   [C('/성장'),'성장 상태창 (K와 같음)'],
+   [C('/상점'),'공식 상점'],
+   [C('/의뢰'),'유저 의뢰 게시판']
+ ])],
+ ['/안내에 있는 내용', UL([
+   '<b>시작 지원</b>: 스타터팩과 지원금, 지갑 잔액 확인',
+   '<b>자원 확보</b>: 그렉텍 광맥, 상점과 몬스터 드롭',
+   '<b>기본 시설</b>: 상점·은행·우편 쓰는 곳',
+   '<b>필드 탐험</b>: 지역마다 테마와 권장 난도가 다름',
+   '<b>분야별 입문</b>: 기계와 마법, 언제든 바꿀 수 있음',
+   '<b>성장 연결</b>: 진영은 MV를 마칠 때 고름',
+   '<b>승급 시험 신청</b>: 신청 방법'
+ ])]
+]);
+
+page('chat','채팅','전체 채팅과 지역 채팅을 나눠 쓰는 법입니다.',[
+ ['두 가지 채널', T(['채널','받는 사람'],[
+   ['<b style="color:var(--gold)">[전체]</b>','접속한 모든 유저'],
+   ['<b style="color:var(--green)">[지역]</b>','같은 차원에서 나와 200블록 안에 있는 유저']
+ ]) + '<p>처음에는 전체로 보내도록 되어 있습니다.</p>'],
+ ['명령어', T(['명령어','설명'],[
+   [C('/채팅'),'지금 어느 채널로 보내는지 보고, 버튼으로 바꿉니다'],
+   [C('/채팅 전체'),'앞으로 쓰는 채팅을 전체로 보냅니다'],
+   [C('/채팅 지역'),'앞으로 쓰는 채팅을 지역으로 보냅니다'],
+   [C('/전체 &lt;글&gt;'),'이 한 줄만 전체로 보냅니다'],
+   [C('/지역 &lt;글&gt;'),'이 한 줄만 지역으로 보냅니다']
+ ])],
+ ['느낌표(!)로 한 줄만 바꾸기', '<p>채팅 앞에 <b>!</b>를 붙이면 그 한 줄만 반대쪽 채널로 갑니다.</p>' + T(['내 설정','입력','가는 곳'],[
+   ['지역','안녕하세요','[지역]'],
+   ['지역','!안녕하세요','[전체]'],
+   ['전체','!파티 구해요','[지역]']
+ ]) + TIP('지역으로 보냈는데 200블록 안에 아무도 없으면 "들은 사람이 없습니다" 안내가 뜹니다. 그때는 앞에 !를 붙여 다시 보내세요.')],
+ ['귓속말과 팀 채팅', T(['명령어','설명'],[
+   [C('/귓 &lt;이름&gt; &lt;글&gt;'),'귓속말을 보냅니다. '+C('/귓속말')+'도 같습니다'],
+   [C('/답장 &lt;이름&gt; &lt;글&gt;'),'/tell과 같습니다. 받는 사람 이름을 써야 합니다'],
+   [C('/팀채팅 &lt;글&gt;'),'팀원에게만 말합니다'],
+   [C('/행동 &lt;글&gt;'),'행동 문구를 보냅니다 (/me)']
+ ])],
+ ['음소거', W('운영진에게 음소거된 상태라면 어느 채널로도 보낼 수 없습니다.')]
+]);
+
+page('help-commands','도움말·명령어 목록','/도움말 쓰는 법과 일반 유저가 쓸 수 있는 명령을 모았습니다.',[
+ ['도움말 보는 법', '<p>'+C('/도움말')+' 또는 '+C('/help')+'를 치면 한 쪽에 8줄씩 명령이 나옵니다. 아래 화살표를 눌러 다음 쪽으로 넘깁니다.</p>' + T(['명령어','설명'],[
+   [C('/도움말 &lt;쪽&gt;'),'원하는 쪽으로 바로 갑니다'],
+   [C('/도움말 &lt;명령어&gt;'),'그 명령의 사용법을 봅니다']
+ ]) + TIP('목록에는 내가 쓸 수 있는 명령만 나옵니다. 운영진 명령은 일반 유저 목록에 보이지 않습니다.')],
+ ['안내·메뉴', T(['명령어','설명'],[
+   [C('/안내'),'첫 접속 안내 화면을 다시 엽니다'],
+   [C('/메뉴'),'메인 메뉴 (Shift+F)'],
+   [C('/퀘스트'),'일간·주간 퀘스트 창'],
+   [C('/법전'),'서버 규칙 책을 받습니다'],
+   [C('/제재사례'),'공개된 제재 사례'],
+   [C('/신규보호'),'신규 보호 상태. 해제로 직접 끔']
+ ])],
+ ['경제', T(['명령어','설명'],[
+   [C('/상점'),'공식 상점'],
+   [C('/판매'),'손에 든 물건을 공식 상점에 팝니다. 하나를 붙이면 1개만'],
+   [C('/시세'),'물건의 공식 시세'],
+   [C('/돈'),'지갑 잔액'],
+   [C('/수표'),'수표를 발행합니다'],
+   [C('/지원금'),'신규 지원금 잔액'],
+   [C('/거래'),'다른 유저와 거래. 신청·수락·기록'],
+   [C('/정기계약'),'정기 계약 제안·수락·납부·해지'],
+   [C('/팀금고'),'팀 공동자금. 입금, 출금(대표만)'],
+   [C('/진열대'),'주인이 없어도 파는 상자'],
+   [C('/의뢰'),'유저 의뢰 게시판']
+ ])],
+ ['성장·전투', T(['명령어','설명'],[
+   [C('/성장'),'성장 상태창 (K)'],
+   [C('/성장비용'),'성장 단계별 비용표'],
+   [C('/진영'),'진영(기계·마법)을 보거나 고릅니다'],
+   [C('/진영점수'),'진영 경쟁 점수'],
+   [C('/시험'),'승급 시험 제출·포기'],
+   [C('/던전'),'예약 던전 수락·투표·재입장·퇴장'],
+   [C('/전투'),'전투 상태 확인']
+ ])],
+ ['이동·소통', T(['명령어','설명'],[
+   [C('/역마'),'역마참 말 대여·반납·목록'],
+   [C('/선착장'),'선착장 보트 안내'],
+   [C('/채팅'),'전체/지역 채널 바꾸기'],
+   [C('/전체'),'한 줄을 전체로'],
+   [C('/지역'),'한 줄을 200블록 안에만'],
+   [C('/귓'),'귓속말 ('+C('/귓속말')+')'],
+   [C('/답장'),'/tell과 같음'],
+   [C('/팀'),'팀 관리 (FTB Teams)'],
+   [C('/팀채팅'),'팀원에게만 말하기'],
+   [C('/행동'),'행동 문구']
+ ])],
+ ['그 밖에', T(['명령어','설명'],[
+   [C('/claim'),'보호 구역 정보'],
+   [C('/list'),'접속자 목록'],
+   [C('/unstuck'),'끼었을 때 빠져나오는 명령 '+CHECK]
+ ])]
+]);
+
+page('mail-bank','우편·은행','우편과 은행은 쓰는 장소가 정해져 있습니다.',[
+ ['한 줄 요약', T(['시설','어디서'],[
+   ['결제','지갑에서만 합니다'],
+   ['은행 입출금','은행 시설에서만 됩니다'],
+   ['우편 조회','어디서나 됩니다'],
+   ['우편 물품 받기','지정 우체통에서만 됩니다']
+ ])],
+ ['은행', '<p>은행 입출금은 은행 시설의 NPC에서 합니다. 은행 잔액은 사망해도 줄지 않으니, 당장 쓰지 않을 골드는 은행에 넣어 두세요.</p>' + W('상점이나 진열대에서 살 때는 지갑에서 빠져나갑니다. 은행에만 돈이 있으면 결제가 안 됩니다.')],
+ ['우편', '<p>우편 목록은 어디서나 볼 수 있습니다. 물품이 들어 있는 우편은 우체통 NPC 앞에서 받습니다.</p>'],
+ ['시설 NPC 종류', '<p>마을과 역에는 매표, 텔레포트, 화물, 은행, 우체통, 수리 NPC가 있습니다. 위치는 마을마다 다릅니다. '+CHECK+'</p>']
+]);
+
+/* ===== 경제 ===== */
+page('wallet-shop','지갑·상점','골드를 벌고 쓰는 기본 구조입니다.',[
+ ['지갑과 지원금', UL([
+   '골드는 지갑에 들어옵니다. '+C('/돈')+'으로 잔액을 봅니다.',
+   '처음 받는 <b>지원금 2,000G</b>는 일반 지갑과 따로 보관됩니다. 공식 거래에 쓰고, 다른 유저에게 보낼 수 없습니다.',
+   C('/지원금')+'으로 지원금 잔액과 지급 누계를 봅니다.',
+   C('/수표')+'로 수표를 발행할 수 있습니다.'
+ ])],
+ ['공식 상점', T(['명령어','설명'],[
+   [C('/상점'),'어디서나 공식 상점을 엽니다'],
+   [C('/판매'),'손에 든 물건을 팝니다'],
+   [C('/판매 하나'),'손에 든 물건을 1개만 팝니다'],
+   [C('/시세'),'물건의 공식 시세를 봅니다'],
+   [C('/가격문의'),'시세가 없는 물건의 가격을 운영팀에 묻습니다']
+ ]) + UL([
+   '유저가 상점에서 <b>사는 가격은 고정</b>입니다.',
+   '유저가 <b>파는 가격</b>은 서버 전체 판매량에 따라 변하고, 최종 정산 때 판매 수수료가 빠집니다.',
+   '기본 가격표는 90품목입니다. 예를 들어 유리는 5G에 사고, 다이아는 120G에 사서 80G에 팝니다(기본표 기준).'
+ ])],
+ ['골드 버는 방법', UL([
+   '등록된 사냥터의 지정 몹 사냥. '+L('hunting-grounds','사냥터')+' 참고.',
+   '공식 상점에 판매',
+   '다른 유저에게 '+L('trade','거래')+', '+L('stand','진열대')+', '+L('bounty','의뢰')+'로 판매',
+   L('first-steps','퀘스트')+' 보상'
+ ])],
+ ['정산이 이상할 때', W('표시된 최종 정산액과 실제 입금액이 다르면 버그입니다. 정산은 맞는데 품에 비해 너무 싸다면 밸런스 의견입니다. 품목·묶음 수량·최종 금액을 같이 적어 주세요.')]
+]);
+
+page('trade','거래','다른 유저와 직접 주고받는 방법입니다.',[
+ ['/거래', T(['명령어','설명'],[
+   [C('/거래'),'다른 유저와 거래합니다. 신청·수락·기록']
+ ]) + '<p>상대에게 신청하고 상대가 수락하면 거래가 열립니다. 지난 거래는 기록으로 볼 수 있습니다. 거래 화면의 세부 버튼 구성은 '+CHECK+'</p>'],
+ ['정기 계약', '<p>'+C('/정기계약')+'으로 정기 계약을 제안·수락·납부·해지할 수 있습니다. 매번 직접 만나지 않고 정해진 조건으로 꾸준히 주고받을 때 씁니다.</p>'],
+ ['팀 금고', '<p>'+C('/팀금고')+'로 팀 공동자금을 봅니다. 누구나 입금할 수 있고, 출금은 팀 대표만 할 수 있습니다.</p>'],
+ ['다른 방법', '<p>상대가 접속해 있지 않아도 팔고 싶다면 '+L('stand','진열대')+', 필요한 물건을 모아 받고 싶다면 '+L('bounty','의뢰')+'를 쓰세요.</p>'],
+ ['문제가 생기면', '<p>거래 뒤 물건이나 골드가 맞지 않으면 시각과 상대 닉네임을 적어 운영진에게 알려 주세요. 운영진은 거래 기록을 조회할 수 있습니다.</p>']
+]);
+
+page('stand','진열대','주인이 접속하지 않아도 물건을 파는 무인 판매 상자입니다.',[
+ ['진열대 열기', OL([
+   '상자나 통을 설치합니다. 큰 상자도 됩니다.',
+   '팔 아이템을 손에 듭니다. 그 아이템과 같은 것만 팝니다.',
+   '상자를 바라보고 '+C('/진열대 등록 &lt;가격&gt; [묶음수량]')+'을 입력합니다.',
+   '상자에 팔 물건을 채워 둡니다.'
+ ]) + '<p>예: 철 주괴 16개를 120G에 팔려면 철 주괴를 들고 '+C('/진열대 등록 120 16')+'. 묶음수량을 빼면 지금 손에 든 개수가 1묶음이 됩니다. 묶음수량은 1~64입니다.</p>'],
+ ['명령어', T(['명령어','설명'],[
+   [C('/진열대'),'진열대 안내를 봅니다'],
+   [C('/진열대 등록 &lt;가격&gt; [묶음수량]'),'바라본 상자에서 손에 든 아이템을 팝니다'],
+   [C('/진열대 해제'),'바라본 진열대를 닫습니다. 일반 상자로 돌아갑니다'],
+   [C('/진열대 목록'),'내 진열대 위치와 가격을 봅니다']
+ ])],
+ ['손님이 사는 법', UL([
+   '진열대를 우클릭하면 상자가 열리지 않고 채팅에 상품 정보가 뜹니다.',
+   '<b>[1묶음 구매]</b>를 누르면 삽니다. 남은 묶음이 5개 이상이면 <b>[5묶음]</b> 버튼도 나옵니다.',
+   '돈은 지갑에서 빠져 바로 주인 지갑으로 갑니다. 주인이 접속하지 않아도 됩니다.',
+   '진열대 가까이(약 8블록 안)에서만 살 수 있습니다.',
+   '재고가 없으면 <b>품절</b>로 표시됩니다.'
+ ])],
+ ['보호', UL([
+   '주인 외에는 열기·부수기가 막힙니다.',
+   '남의 진열대 위·아래·옆에는 호퍼를 놓을 수 없습니다.',
+   '폭발로 부서지지 않습니다.',
+   '주인이 부수면 진열대 등록도 함께 풀립니다.'
+ ]) + TIP('지금 기본 설정에서는 진열대 판매 수수료가 없습니다. 한 번에 살 수 있는 양은 최대 64묶음입니다.')],
+ ['주의', W('내 진열대에서는 내가 살 수 없습니다. 가격을 바꾸려면 같은 상자를 보고 다시 '+C('/진열대 등록')+'을 하면 새 조건으로 바뀝니다.')]
+]);
+
+page('bounty','의뢰','필요한 물건을 다른 유저에게 부탁하고 보상을 거는 게시판입니다.',[
+ ['의뢰 올리기', OL([
+   '받고 싶은 아이템을 손에 듭니다.',
+   C('/의뢰 등록 &lt;수량&gt; &lt;보상&gt; [메모]')+'를 입력합니다.',
+   '보상 골드는 등록할 때 지갑에서 미리 맡깁니다.'
+ ]) + '<p>예: 참나무 원목을 들고 '+C('/의뢰 등록 128 300 집 지을 나무')+'. 의뢰가 올라가면 전체에 알림이 갑니다.</p>'],
+ ['명령어', T(['명령어','설명'],[
+   [C('/의뢰'),'게시판을 엽니다. 각 의뢰 옆에 [납품] 또는 [취소] 버튼이 있습니다'],
+   [C('/의뢰 등록 &lt;수량&gt; &lt;보상&gt; [메모]'),'손에 든 아이템을 구합니다'],
+   [C('/의뢰 납품 &lt;번호&gt;'),'가방의 물건을 내고 보상을 받습니다'],
+   [C('/의뢰 수령'),'납품받은 물건을 꺼냅니다'],
+   [C('/의뢰 취소 &lt;번호&gt;'),'내 의뢰를 내리고 맡긴 보상을 돌려받습니다'],
+   [C('/의뢰 도움말'),'규칙 안내']
+ ])],
+ ['규칙', T(['항목','기본값'],[
+   ['최소 보상','10G'],
+   ['한 사람이 동시에 걸 수 있는 의뢰','5건'],
+   ['유지 기간','72시간'],
+   ['기한이 지나면','맡긴 보상이 의뢰인에게 돌아갑니다']
+ ])],
+ ['납품하고 받기', UL([
+   '납품하는 사람은 가방에 필요한 수량이 모두 있어야 합니다. 보상은 바로 지갑에 들어옵니다.',
+   '납품된 물건은 의뢰인 보관함에 들어갑니다. 의뢰인이 접속하지 않아도 보관됩니다.',
+   '의뢰인은 '+C('/의뢰 수령')+'으로 꺼냅니다. 접속할 때 받을 납품물이 있으면 알려 줍니다.',
+   '내 의뢰에는 내가 납품할 수 없습니다.'
+ ]) + TIP('수령할 때 가방이 꽉 차 있으면 물건이 발밑에 떨어집니다. 가방을 비우고 받으세요.')]
+]);
+
+/* ===== 성장 ===== */
+page('growth-xp','경험치와 /성장','전투·생활 경험치를 모아 체력·공격·방어를 사는 개인 성장입니다.',[
+ ['경험치 두 가지', T(['경험치','얻는 방법'],[
+   ['전투 경험치','사냥. 같은 파티에서 전투에 실제로 기여한 사람끼리 나눕니다'],
+   ['생활 경험치','농사 수확, 화로 제련 같은 생활 활동']
+ ]) + W('파티원 곁에 서 있기만 해서는 전투 경험치를 받지 못합니다. 직접 때려야 기여로 인정됩니다.')],
+ ['생활 경험치 예', T(['활동','경험치'],[
+   ['크롭토피아 사과·바나나를 우클릭 수확','잎 블록 한 곳당 0.25 (열매가 여러 개 나와도 한 번)'],
+   ['바닐라 화로: 재료 넣기와 결과물 꺼내기를 모두 직접','결과물당 0.25'],
+   ['바닐라 화로: 한쪽만 직접','결과물당 0.05'],
+   ['바닐라 화로: 양쪽 모두 호퍼','0']
+ ],'wrap1')],
+ ['성장 상태창', '<p>'+C('/성장')+', '+C('/성장 상태')+' 또는 <b>K</b>를 누르면 창이 열립니다.</p>' + UL([
+   '위쪽: 전투 경험치, 생활 경험치, 교환 비율',
+   '<b>생활 100→전투</b>, <b>생활 1000→전투</b> 버튼으로 생활 경험치를 전투 경험치로 바꿉니다. 기본 비율은 생활 4 → 전투 1입니다.',
+   '가운데: 분야별 현재 단계, 효과, 다음 비용, 구매 버튼',
+   '아래쪽: 방어 합계, 사냥으로 직접 받은 골드 누적',
+   '오른쪽 위 <b>비용표</b> 버튼은 '+C('/성장비용')+'과 같습니다.'
+ ])],
+ ['살 수 있는 것', T(['분야','내용'],[
+   ['체력','최대 체력. 전투 경험치나 생활 경험치 어느 쪽으로도 삽니다'],
+   ['공격 (공통)','모든 공격에 붙는 공격력 %'],
+   ['공격 (세부)','근접·총기·마법 계열별 공격력 %. 공통 공격을 한 번 산 뒤에 열립니다'],
+   ['방어','방어 수치 두 가지']
+ ],'wrap1') + TIP('단계마다 비용이 오릅니다. 최대 단계에 닿으면 버튼이 사라지고 "최대"로 표시됩니다.')],
+ ['숙련', '<p>머스킷 숙련은 쏜 총 한 자루마다 따로 쌓입니다. 무기 숙련은 무기 아이템에 붙어 있으니 자주 쓰는 무기를 꾸준히 쓰는 편이 좋습니다.</p>']
+]);
+
+page('stages','분야 단계·진영','기계와 마법 분야의 단계, 그리고 진영을 고르는 시점입니다.',[
+ ['단계 순서', T(['단계','진영'],[
+   ['기초','없음'],['LV','없음'],['MV','없음 (MV를 마칠 때 고름)'],
+   ['HV','필요'],['EV','필요'],['IV','필요'],['LuV','필요']
+ ]) + '<p>단계는 기계와 마법에 따로 있습니다. 아이템 제작·사용·설치, 주문 시전, 의식 시작 등에 단계 잠금이 걸립니다.</p>'],
+ ['MV까지는 자유롭게', UL([
+   'MV를 마칠 때까지는 진영이 없습니다.',
+   '그동안 기계와 마법을 함께 키울 수 있습니다.',
+   '원하는 분야부터 하고 언제든 바꿔도 진행은 유지됩니다.'
+ ])],
+ ['진영 고르기', UL([
+   '진영은 기계와 마법 두 가지입니다.',
+   'MV를 마칠 때 고르고, HV부터 필요합니다.',
+   '진영을 고르기 전에 받은 합격은 그대로 남습니다.',
+   C('/진영')+'으로 보거나 고르고, '+C('/진영점수')+'로 진영 경쟁 점수를 봅니다.'
+ ]) + W('진영을 바꾸는 규칙은 아직 공지되지 않았습니다. 고르기 전에 운영진 공지를 확인하세요. '+CHECK)],
+ ['단계는 어떻게 오르나', '<p>단계는 승급 시험으로 올라갑니다. 기계와 마법 모두 같습니다. '+L('exam','승급 시험')+' 참고.</p>']
+]);
+
+page('exam','승급 시험','분야 단계를 올리는 시험입니다.',[
+ ['시험 방식', '<p>단계는 승급 시험으로 올라갑니다(기계·마법 같음). 첫 시험은 그 단계에 처음 도달한 분의 의견을 듣고 만듭니다.</p>'],
+ ['신청하는 법', OL([
+   '디스코드 <b>건의사항 및 피드백</b> 채널에 남깁니다.',
+   '게임 닉네임, 분야, 도달한 단계를 적습니다.',
+   '운영진과 이미 이야기 중이면 그 대화에서 이어 갑니다.',
+   '시험이 준비되면 운영진이 일정을 알려 드립니다.'
+ ]) + W('시험이 준비되기 전에는 시험을 볼 수 없습니다.')],
+ ['명령어', T(['명령어','설명'],[
+   [C('/시험'),'승급 시험. 제출하거나 포기합니다']
+ ])],
+ ['지금 준비된 시험', '<p>운영 설정에는 LV 강철 시험 1건이 등록되어 있습니다. 다른 단계 시험은 순서대로 준비합니다. '+CHECK+'</p>']
+]);
+
+/* ===== 이동 ===== */
+page('horse','역마','역마참에서 말을 빌려 타고 다니는 방법입니다.',[
+ ['요금', T(['항목','금액'],[
+   ['보증금','500G'],
+   ['이용료','온라인 이용 3초당 1G']
+ ]) + '<p>중앙 역마참은 (117, 73, -6)에 있습니다.</p>'],
+ ['명령어', T(['명령어','설명'],[
+   [C('/역마 목록'),'역마참 목록을 봅니다'],
+   [C('/역마 대여'),'가까운 역마참에서 말을 빌립니다 (보증금)'],
+   [C('/역마 반납'),'빌린 말을 역마참에 돌려주고 정산합니다'],
+   [C('/역마 분실'),'빌린 말을 잃었다고 신고합니다'],
+   [C('/역마 납부'),'밀린 이용료를 지갑에서 냅니다']
+ ])],
+ ['말을 잃었을 때', W(C('/역마 분실')+'로 신고하면 그때 과금이 끝납니다. 보증금은 돌려받지 못하고 그때까지의 이용료를 냅니다. 밀린 요금을 다 내야 다시 빌릴 수 있습니다.')],
+ ['잘못 도착했을 때', '<p>역에서 엉뚱한 곳이나 위험한 지형에 도착하면 출발역·목적역·실제 도착 좌표를 알려 주세요.</p>']
+]);
+
+page('teleport','텔레포트','등록된 텔레포트 스테이션 사이를 오가는 방법입니다.',[
+ ['요금', '<p>베타 기간에는 등록된 텔레포트 스테이션 사이 이동이 <b>무료</b>입니다.</p>'],
+ ['쓰는 법', UL([
+   '스테이션의 텔레포트 NPC나 매표 NPC를 이용합니다.',
+   '텔레포트 요청 수락·취소와 역·비콘 확인은 '+C('/mamteleport')+'로 합니다.',
+   '열차 승차권 구매·교환·환불은 '+C('/mamrail')+'로 합니다.',
+   '화물은 '+C('/mamfreight')+'로 보내고 받습니다.'
+ ]) + '<p>스테이션 위치와 노선은 운영진이 현장에 설치하는 대로 늘어납니다. '+CHECK+'</p>'],
+ ['잘못 도착했을 때', W('엉뚱한 곳이나 위험한 지형에 도착하면 출발역·목적역·실제 도착 좌표를 적어 제보해 주세요.')]
+]);
+
+page('harbor','선착장','선착장에서 보트를 빌리고 정박하는 방법입니다.',[
+ ['유저', UL([
+   '선착장 NPC를 우클릭해 보트를 빌립니다.',
+   C('/선착장')+'만 치면 안내가 나옵니다.'
+ ]) + T(['명령어','설명'],[
+   [C('/선착장 정박 &lt;보트&gt;'),'보트를 정박합니다'],
+   [C('/선착장 정박해제 &lt;보트&gt;'),'정박을 풉니다'],
+   [C('/선착장 구매'),'보트 구매 '+CHECK],
+   [C('/선착장 화물'),'보트 화물 '+CHECK]
+ ])],
+ ['요금', '<p>요금은 선착장마다 일반 보트와 상자 보트 값이 따로 정해집니다. 요금은 NPC에서 확인하세요.</p>'],
+]);
+
+/* ===== 명령어 목록 ===== */
+page('user-commands','명령어 목록','일반 유저가 쓰는 명령과 하위 명령, 설명입니다.',[["찾기", "<p>일반 유저용 안내 명령 40개입니다. 게임에서 <code>/help</code>로 이용 가능한 명령을 확인할 수 있습니다. 각 명령 뒤에 <code>도움말</code>을 붙이면 자세한 설명이 나오는 명령도 있습니다.</p><p><input id=\"cmdq\" type=\"search\" placeholder=\"명령 찾기 (예: 진열대, 성장, 귓)\" style=\"width:100%;max-width:420px;padding:6px 10px\"></p>"], ["M&M (MAM·MMCore) (37개)", "<div class=\"tw\"><table class=\"cmdbook\"><thead><tr><th>명령</th><th>하위 명령</th><th>설명</th></tr></thead><tbody><tr data-k=\"claim 보호 구역 정보를 본다 \" data-p=\"유저\"><td><code>/claim</code></td><td></td><td>보호 구역 정보를 본다</td></tr><tr data-k=\"거래 다른 플레이어와 거래한다. 신청·수락·기록 [도움말] [기록창] [&lt;player&gt;] [수락] [&lt;name&gt;] [거절] [&lt;name&gt;] [취소] &lt;player&gt; [목록] [수신] [금액] &lt;amount&gt; [수령] [기록] [발급신청] &lt;id&gt;\" data-p=\"유저\"><td><code>/거래</code></td><td><details><summary>하위 12개</summary><ul><li><code>/거래 [도움말]</code></li><li><code>/거래 [기록창]</code></li><li><code>/거래 [&lt;player&gt;]</code></li><li><code>/거래 [수락] [&lt;name&gt;]</code></li><li><code>/거래 [거절] [&lt;name&gt;]</code></li><li><code>/거래 [취소] &lt;player&gt;</code></li><li><code>/거래 [목록]</code></li><li><code>/거래 [수신]</code></li><li><code>/거래 [금액] &lt;amount&gt;</code></li><li><code>/거래 [수령]</code></li><li><code>/거래 [기록]</code></li><li><code>/거래 [발급신청] &lt;id&gt;</code></li></ul></details></td><td>다른 플레이어와 거래한다. 신청·수락·기록</td></tr><tr data-k=\"귓 귓속말을 보냅니다 (= /msg) \" data-p=\"유저\"><td><code>/귓</code></td><td></td><td>귓속말을 보냅니다 (= /msg)</td></tr><tr data-k=\"귓속말 귓속말을 보냅니다 (= /msg) \" data-p=\"유저\"><td><code>/귓속말</code></td><td></td><td>귓속말을 보냅니다 (= /msg)</td></tr><tr data-k=\"답장  \" data-p=\"유저\"><td><code>/답장</code></td><td></td><td></td></tr><tr data-k=\"던전 예약 던전. 수락·투표·재입장·퇴장 [수락] &lt;id&gt; [투표] &lt;candidate&gt; [후보동의] [찬성] [취소찬성] [취소반대] [반대] [재입장] [퇴장]\" data-p=\"유저\"><td><code>/던전</code></td><td><details><summary>하위 9개</summary><ul><li><code>/던전 [수락] &lt;id&gt;</code></li><li><code>/던전 [투표] &lt;candidate&gt;</code></li><li><code>/던전 [후보동의]</code></li><li><code>/던전 [찬성]</code></li><li><code>/던전 [취소찬성]</code></li><li><code>/던전 [취소반대]</code></li><li><code>/던전 [반대]</code></li><li><code>/던전 [재입장]</code></li><li><code>/던전 [퇴장]</code></li></ul></details></td><td>예약 던전. 수락·투표·재입장·퇴장</td></tr><tr data-k=\"도움말 도움말. /help &lt;쪽&gt;, /help &lt;명령어&gt; (= /help) \" data-p=\"유저\"><td><code>/도움말</code></td><td></td><td>도움말. /help &lt;쪽&gt;, /help &lt;명령어&gt; (= /help)</td></tr><tr data-k=\"돈 지갑 잔액을 본다. 운영자는 지급·차감·통계 \" data-p=\"유저\"><td><code>/돈</code></td><td></td><td>지갑 잔액을 본다. 운영자는 지급·차감·통계</td></tr><tr data-k=\"메뉴 메인 메뉴를 연다(shift+f와 같다) \" data-p=\"유저\"><td><code>/메뉴</code></td><td></td><td>메인 메뉴를 연다(Shift+F와 같다)</td></tr><tr data-k=\"법전 서버 규칙 책을 받는다 \" data-p=\"유저\"><td><code>/법전</code></td><td></td><td>서버 규칙 책을 받는다</td></tr><tr data-k=\"상점 공식 상점을 연다 \" data-p=\"유저\"><td><code>/상점</code></td><td></td><td>공식 상점을 연다</td></tr><tr data-k=\"선착장 선착장 보트 대여·등록 안내 [구매] -&gt; buy [화물] -&gt; cargo [정박] -&gt; anchor [정박해제] -&gt; unanchor\" data-p=\"유저\"><td><code>/선착장</code></td><td><details><summary>하위 4개</summary><ul><li><code>/선착장 [구매] -&gt; buy</code></li><li><code>/선착장 [화물] -&gt; cargo</code></li><li><code>/선착장 [정박] -&gt; anchor</code></li><li><code>/선착장 [정박해제] -&gt; unanchor</code></li></ul></details></td><td>선착장 보트 대여·등록 안내</td></tr><tr data-k=\"성장 개인 성장(체력·공격·방어) 상태·비용·구매 [상태] [비용] [교환] (전투|생활) [구매] (체력|공격|방어) [환급] (체력|공격|방어)\" data-p=\"유저\"><td><code>/성장</code></td><td><details><summary>하위 5개</summary><ul><li><code>/성장 [상태]</code></li><li><code>/성장 [비용]</code></li><li><code>/성장 [교환] (전투|생활)</code></li><li><code>/성장 [구매] (체력|공격|방어)</code></li><li><code>/성장 [환급] (체력|공격|방어)</code></li></ul></details></td><td>개인 성장(체력·공격·방어) 상태·비용·구매</td></tr><tr data-k=\"성장비용 성장 단계별 비용표 \" data-p=\"유저\"><td><code>/성장비용</code></td><td></td><td>성장 단계별 비용표</td></tr><tr data-k=\"수표 수표를 발행한다 [&lt;amount&gt;]\" data-p=\"유저\"><td><code>/수표</code></td><td><ul><li><code>/수표 [&lt;amount&gt;]</code></li></ul></td><td>수표를 발행한다</td></tr><tr data-k=\"시세 물건의 공식 시세를 본다 [&lt;item&gt;]\" data-p=\"유저\"><td><code>/시세</code></td><td><ul><li><code>/시세 [&lt;item&gt;]</code></li></ul></td><td>물건의 공식 시세를 본다</td></tr><tr data-k=\"시험 승급 시험. 제출하거나 포기한다 [제출] [포기]\" data-p=\"유저\"><td><code>/시험</code></td><td><ul><li><code>/시험 [제출]</code></li><li><code>/시험 [포기]</code></li></ul></td><td>승급 시험. 제출하거나 포기한다</td></tr><tr data-k=\"신규보호 신규 보호 상태를 본다. &#x27;해제&#x27;로 직접 끈다 [해제]\" data-p=\"유저\"><td><code>/신규보호</code></td><td><ul><li><code>/신규보호 [해제]</code></li></ul></td><td>신규 보호 상태를 본다. &#x27;해제&#x27;로 직접 끈다</td></tr><tr data-k=\"안내 첫 접속 안내 화면을 다시 연다 \" data-p=\"유저\"><td><code>/안내</code></td><td></td><td>첫 접속 안내 화면을 다시 연다</td></tr><tr data-k=\"역마 역마참 말을 빌리거나 반납한다. 목록으로 역마참을 본다 [대여] [반납] [분실] [납부] [목록]\" data-p=\"유저\"><td><code>/역마</code></td><td><details><summary>하위 5개</summary><ul><li><code>/역마 [대여]</code></li><li><code>/역마 [반납]</code></li><li><code>/역마 [분실]</code></li><li><code>/역마 [납부]</code></li><li><code>/역마 [목록]</code></li></ul></details></td><td>역마참 말을 빌리거나 반납한다. 목록으로 역마참을 본다</td></tr><tr data-k=\"의뢰 유저 의뢰 게시판(등록·납품·수령·취소) [목록] [도움말] [등록] &lt;수량&gt; &lt;보상&gt; [&lt;메모&gt;] [납품] &lt;번호&gt; [취소] &lt;번호&gt; [수령]\" data-p=\"유저\"><td><code>/의뢰</code></td><td><details><summary>하위 6개</summary><ul><li><code>/의뢰 [목록]</code></li><li><code>/의뢰 [도움말]</code></li><li><code>/의뢰 [등록] &lt;수량&gt; &lt;보상&gt; [&lt;메모&gt;]</code></li><li><code>/의뢰 [납품] &lt;번호&gt;</code></li><li><code>/의뢰 [취소] &lt;번호&gt;</code></li><li><code>/의뢰 [수령]</code></li></ul></details></td><td>유저 의뢰 게시판(등록·납품·수령·취소)</td></tr><tr data-k=\"전체 이 한 줄을 모든 접속자에게 보냅니다 &lt;내용&gt;\" data-p=\"유저\"><td><code>/전체</code></td><td><ul><li><code>/전체 &lt;내용&gt;</code></li></ul></td><td>이 한 줄을 모든 접속자에게 보냅니다</td></tr><tr data-k=\"전투 전투 상태를 확인한다 \" data-p=\"유저\"><td><code>/전투</code></td><td></td><td>전투 상태를 확인한다</td></tr><tr data-k=\"정기계약 정기 계약을 제안·수락·납부·해지한다 목록 보기 &lt;id&gt; 제안 &lt;target&gt; &lt;role&gt; &lt;amount&gt; &lt;period&gt; &lt;count&gt; &lt;facility&gt; &lt;title&gt; 조건 &lt;id&gt; &lt;kind&gt; &lt;gold&gt; 수락 &lt;id&gt; 자동납부 &lt;id&gt; &lt;on&gt; 보증 &lt;id&gt; 납부 &lt;id&gt; &lt;gold&gt; 해지 &lt;id&gt; 위약해지 &lt;id&gt;\" data-p=\"유저\"><td><code>/정기계약</code></td><td><details><summary>하위 10개</summary><ul><li><code>/정기계약 목록</code></li><li><code>/정기계약 보기 &lt;id&gt;</code></li><li><code>/정기계약 제안 &lt;target&gt; &lt;role&gt; &lt;amount&gt; &lt;period&gt; &lt;count&gt; &lt;facility&gt; &lt;title&gt;</code></li><li><code>/정기계약 조건 &lt;id&gt; &lt;kind&gt; &lt;gold&gt;</code></li><li><code>/정기계약 수락 &lt;id&gt;</code></li><li><code>/정기계약 자동납부 &lt;id&gt; &lt;on&gt;</code></li><li><code>/정기계약 보증 &lt;id&gt;</code></li><li><code>/정기계약 납부 &lt;id&gt; &lt;gold&gt;</code></li><li><code>/정기계약 해지 &lt;id&gt;</code></li><li><code>/정기계약 위약해지 &lt;id&gt;</code></li></ul></details></td><td>정기 계약을 제안·수락·납부·해지한다</td></tr><tr data-k=\"제재사례 공개된 제재 사례를 본다 \" data-p=\"유저\"><td><code>/제재사례</code></td><td></td><td>공개된 제재 사례를 본다</td></tr><tr data-k=\"지역 이 한 줄을 주변 200블록 안에만 보냅니다 &lt;내용&gt;\" data-p=\"유저\"><td><code>/지역</code></td><td><ul><li><code>/지역 &lt;내용&gt;</code></li></ul></td><td>이 한 줄을 주변 200블록 안에만 보냅니다</td></tr><tr data-k=\"지원금 신규 지원금 잔액을 본다 \" data-p=\"유저\"><td><code>/지원금</code></td><td></td><td>신규 지원금 잔액을 본다</td></tr><tr data-k=\"진열대 주인이 없어도 파는 상자(등록·해제·목록) [등록] &lt;가격&gt; [&lt;묶음수량&gt;] [해제] [목록] [구매] &lt;위치&gt; [&lt;묶음&gt;]\" data-p=\"유저\"><td><code>/진열대</code></td><td><details><summary>하위 4개</summary><ul><li><code>/진열대 [등록] &lt;가격&gt; [&lt;묶음수량&gt;]</code></li><li><code>/진열대 [해제]</code></li><li><code>/진열대 [목록]</code></li><li><code>/진열대 [구매] &lt;위치&gt; [&lt;묶음&gt;]</code></li></ul></details></td><td>주인이 없어도 파는 상자(등록·해제·목록)</td></tr><tr data-k=\"진영 진영(기계·마법)을 보거나 고른다 [선택] (기계|마법)\" data-p=\"유저\"><td><code>/진영</code></td><td><ul><li><code>/진영 [선택] (기계|마법)</code></li></ul></td><td>진영(기계·마법)을 보거나 고른다</td></tr><tr data-k=\"진영점수 진영 경쟁 점수를 본다 \" data-p=\"유저\"><td><code>/진영점수</code></td><td></td><td>진영 경쟁 점수를 본다</td></tr><tr data-k=\"채팅 채팅을 전체/지역 중 어디로 보낼지 바꿉니다 [전체] [지역]\" data-p=\"유저\"><td><code>/채팅</code></td><td><ul><li><code>/채팅 [전체]</code></li><li><code>/채팅 [지역]</code></li></ul></td><td>채팅을 전체/지역 중 어디로 보낼지 바꿉니다</td></tr><tr data-k=\"퀘스트 일간·주간 퀘스트 창을 연다 \" data-p=\"유저\"><td><code>/퀘스트</code></td><td></td><td>일간·주간 퀘스트 창을 연다</td></tr><tr data-k=\"팀 [ftb teams] 팀(파티) 만들기·초대·설정 (= /ftbteams) \" data-p=\"유저\"><td><code>/팀</code></td><td></td><td>[FTB Teams] 팀(파티) 만들기·초대·설정 (= /ftbteams)</td></tr><tr data-k=\"팀금고 팀 공동자금을 본다. 입금, 출금(대표만) [입금] &lt;gold&gt; [출금] &lt;gold&gt;\" data-p=\"유저\"><td><code>/팀금고</code></td><td><ul><li><code>/팀금고 [입금] &lt;gold&gt;</code></li><li><code>/팀금고 [출금] &lt;gold&gt;</code></li></ul></td><td>팀 공동자금을 본다. 입금, 출금(대표만)</td></tr><tr data-k=\"팀채팅 팀원에게만 말합니다 (= /teammsg) \" data-p=\"유저\"><td><code>/팀채팅</code></td><td></td><td>팀원에게만 말합니다 (= /teammsg)</td></tr><tr data-k=\"판매 손에 든 물건을 공식 상점에 판다. &#x27;하나&#x27;를 붙이면 1개만 [하나]\" data-p=\"유저\"><td><code>/판매</code></td><td><ul><li><code>/판매 [하나]</code></li></ul></td><td>손에 든 물건을 공식 상점에 판다. &#x27;하나&#x27;를 붙이면 1개만</td></tr><tr data-k=\"행동 행동 문구를 보냅니다 (= /me) \" data-p=\"유저\"><td><code>/행동</code></td><td></td><td>행동 문구를 보냅니다 (= /me)</td></tr></tbody></table></div>"], ["바닐라 (2개)", "<div class=\"tw\"><table class=\"cmdbook\"><thead><tr><th>명령</th><th>하위 명령</th><th>설명</th></tr></thead><tbody><tr data-k=\"help 도움말. /help &lt;쪽&gt;, /help &lt;명령어&gt; [&lt;command&gt;]\" data-p=\"유저\"><td><code>/help</code></td><td><ul><li><code>/help [&lt;command&gt;]</code></li></ul></td><td>도움말. /help &lt;쪽&gt;, /help &lt;명령어&gt;</td></tr><tr data-k=\"list 접속자 목록을 봅니다 [uuids]\" data-p=\"유저\"><td><code>/list</code></td><td><ul><li><code>/list [uuids]</code></li></ul></td><td>접속자 목록을 봅니다</td></tr></tbody></table></div>"], ["WorldEdit (1개)", "<div class=\"tw\"><table class=\"cmdbook\"><thead><tr><th>명령</th><th>하위 명령</th><th>설명</th></tr></thead><tbody><tr data-k=\"unstuck [worldedit] 블록에 끼었을 때 빠져나옵니다 [&lt;args&gt;]\" data-p=\"유저\"><td><code>/unstuck</code></td><td><ul><li><code>/unstuck [&lt;args&gt;]</code></li></ul></td><td>[WorldEdit] 블록에 끼었을 때 빠져나옵니다</td></tr></tbody></table></div>"]]);
+document.addEventListener('input',function(e){if(e.target.id!=='cmdq'&&e.target.id!=='cmdperm')return;var q=((document.getElementById('cmdq')||{}).value||'').toLowerCase().trim();var p=(document.getElementById('cmdperm')||{}).value||'';document.querySelectorAll('table.cmdbook tr[data-k]').forEach(function(t){t.hidden=!!((q&&t.dataset.k.indexOf(q)<0)||(p&&t.dataset.p!==p));});});
+
+/* ===== 서버 구조 ===== */
+const SVG_DEPLOY = '<svg viewBox="0 0 360 476" role="img" aria-label="배포 구조: 서버와 클라이언트가 같은 통합 JAR를 씁니다">'
++'<defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>'
++'<rect class="bxa" x="10" y="10" width="340" height="52" rx="10"/>'
++'<text class="t" x="180" y="32" text-anchor="middle">서버</text>'
++'<text class="s" x="180" y="51" text-anchor="middle">Forge 47.4.29 · Minecraft 1.20.1</text>'
++'<line class="ln" x1="125" y1="96" x2="125" y2="66" marker-end="url(#ah1)"/>'
++'<line class="ln" x1="300" y1="96" x2="300" y2="66" marker-end="url(#ah1)"/>'
++'<rect class="bx2" x="10" y="98" width="236" height="252" rx="10"/>'
++'<text class="t" x="128" y="121" text-anchor="middle">통합 JAR</text>'
++'<text class="s" x="128" y="139" text-anchor="middle">mam-modpack-0.9.4 · 모드 83개 내장</text>'
++'<rect class="bx" x="20" y="152" width="216" height="56" rx="8"/>'
++'<text class="t" x="128" y="175" text-anchor="middle">MMCore</text>'
++'<text class="s" x="128" y="195" text-anchor="middle">경제 · 상점 · NPC</text>'
++'<rect class="bx" x="20" y="216" width="216" height="56" rx="8"/>'
++'<text class="t" x="128" y="239" text-anchor="middle">mam-unified 0.9.4</text>'
++'<text class="sm" x="128" y="259" text-anchor="middle">생태 · 성장 · 텔레포트 · 도움말 · 보안</text>'
++'<rect class="bx" x="20" y="280" width="216" height="56" rx="8"/>'
++'<text class="t" x="128" y="303" text-anchor="middle">mam-obt-plus 1.0.0</text>'
++'<text class="s" x="128" y="323" text-anchor="middle">이번 현장 요청 반영</text>'
++'<rect class="bxd" x="254" y="98" width="96" height="160" rx="10"/>'
++'<text class="t" x="302" y="121" text-anchor="middle">서버 전용</text>'
++'<text class="s" x="302" y="148" text-anchor="middle">antixray</text>'
++'<text class="s" x="302" y="170" text-anchor="middle">WorldEdit</text>'
++'<text class="s" x="302" y="192" text-anchor="middle">운영 보조</text>'
++'<text class="s" x="302" y="210" text-anchor="middle">4종</text>'
++'<text class="sm" x="302" y="240" text-anchor="middle">클라이언트 불필요</text>'
++'<line class="ln" x1="128" y1="352" x2="128" y2="398" marker-end="url(#ah1)"/>'
++'<text class="s" x="138" y="380">같은 JAR</text>'
++'<rect class="bxa" x="10" y="400" width="340" height="66" rx="10"/>'
++'<text class="t" x="180" y="425" text-anchor="middle">클라이언트 (Prism)</text>'
++'<text class="s" x="180" y="447" text-anchor="middle">통합 JAR + Xaero 미니맵 Fair Play 24.2.0</text>'
++'</svg>';
+
+const SVG_PROG = (function(){
+  const steps = [
+    ['1. 접속','스타터팩 · 지원금 2,000G'],
+    ['2. 필드 사냥','사냥터 104곳 · 레벨 · 정예 · 특별 개체'],
+    ['3. 경험치','전투 경험치 · 생활 경험치'],
+    ['4. /성장 (K키)','체력 · 공격 · 방어 구매']
+  ];
+  let s = '<svg viewBox="0 0 360 560" role="img" aria-label="성장 흐름: 접속, 사냥, 경험치, 성장, 분야 단계, 승급 시험">'
+   +'<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>';
+  steps.forEach((st,i)=>{
+    const y = 10 + i*86;
+    s += '<rect class="'+(i===0?'bxa':'bx')+'" x="20" y="'+y+'" width="320" height="56" rx="10"/>'
+      +'<text class="t" x="180" y="'+(y+24)+'" text-anchor="middle">'+st[0]+'</text>'
+      +'<text class="s" x="180" y="'+(y+44)+'" text-anchor="middle">'+st[1]+'</text>'
+      +'<line class="ln" x1="180" y1="'+(y+58)+'" x2="180" y2="'+(y+84)+'" marker-end="url(#ah2)"/>';
+  });
+  s += '<rect class="bx" x="20" y="354" width="320" height="110" rx="10"/>'
+    +'<text class="t" x="180" y="378" text-anchor="middle">5. 분야 단계 (기계 · 마법)</text>';
+  const names = ['기초','LV','MV','HV','EV','IV','LuV'];
+  names.forEach((n,i)=>{
+    const x = 30 + i*43;
+    s += '<rect class="'+(i<3?'sega':'segb')+'" x="'+x+'" y="392" width="41" height="28" rx="5"/>'
+      +'<text class="s" x="'+(x+20.5)+'" y="411" text-anchor="middle">'+n+'</text>';
+  });
+  s += '<text class="sm" x="94" y="440" text-anchor="middle">MV까지 진영 없음</text>'
+    +'<text class="sm" x="94" y="455" text-anchor="middle">기계·마법 함께</text>'
+    +'<text class="sm" x="245" y="440" text-anchor="middle">HV부터 진영 선택</text>'
+    +'<text class="sm" x="245" y="455" text-anchor="middle">(MV를 마칠 때 고름)</text>'
+    +'<line class="ln" x1="180" y1="466" x2="180" y2="492" marker-end="url(#ah2)"/>'
+    +'<rect class="bxa" x="20" y="494" width="320" height="56" rx="10"/>'
+    +'<text class="t" x="180" y="518" text-anchor="middle">6. 승급 시험</text>'
+    +'<text class="s" x="180" y="538" text-anchor="middle">단계는 시험으로 올라감 (기계·마법 같음)</text>'
+    +'</svg>';
+  return s;
+})();
+
+const SVG_ECON = '<svg viewBox="0 0 360 450" role="img" aria-label="경제 흐름: 지갑을 중심으로 상점, 은행, 우편, 유저 간 거래">'
++'<defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>'
++'<rect class="bx" x="110" y="12" width="140" height="58" rx="10"/>'
++'<text class="t" x="180" y="36" text-anchor="middle">상점</text>'
++'<text class="s" x="180" y="56" text-anchor="middle">/상점 구매 · 판매</text>'
++'<rect class="bxd" x="262" y="12" width="88" height="58" rx="10"/>'
++'<text class="s" x="306" y="34" text-anchor="middle">지원금 2,000G</text>'
++'<text class="sm" x="306" y="52" text-anchor="middle">공식 거래용</text>'
++'<text class="sm" x="306" y="65" text-anchor="middle">송금 불가</text>'
++'<line class="ln" x1="180" y1="74" x2="180" y2="164" marker-start="url(#ah3)" marker-end="url(#ah3)"/>'
++'<text class="sm" x="188" y="112">사는 값 고정</text>'
++'<text class="sm" x="188" y="128">파는 값은 시세</text>'
++'<rect class="bxa" x="128" y="168" width="104" height="56" rx="10"/>'
++'<text class="t" x="180" y="192" text-anchor="middle">지갑</text>'
++'<text class="sm" x="180" y="211" text-anchor="middle">결제는 여기서만</text>'
++'<rect class="bx" x="8" y="160" width="100" height="72" rx="10"/>'
++'<text class="t" x="58" y="184" text-anchor="middle">은행</text>'
++'<text class="sm" x="58" y="203" text-anchor="middle">은행 시설에서만</text>'
++'<text class="sm" x="58" y="219" text-anchor="middle">입출금</text>'
++'<line class="ln" x1="111" y1="196" x2="125" y2="196" marker-start="url(#ah3)" marker-end="url(#ah3)"/>'
++'<rect class="bx" x="252" y="160" width="100" height="72" rx="10"/>'
++'<text class="t" x="302" y="184" text-anchor="middle">우편</text>'
++'<text class="sm" x="302" y="203" text-anchor="middle">어디서나 조회</text>'
++'<text class="sm" x="302" y="219" text-anchor="middle">물품은 우체통</text>'
++'<line class="ln" x1="235" y1="196" x2="249" y2="196" marker-start="url(#ah3)" marker-end="url(#ah3)"/>'
++'<line class="ln" x1="180" y1="228" x2="180" y2="270" marker-start="url(#ah3)" marker-end="url(#ah3)"/>'
++'<rect class="bx2" x="8" y="274" width="344" height="166" rx="12"/>'
++'<text class="t" x="180" y="298" text-anchor="middle">유저 간</text>'
++'<rect class="bx" x="18" y="312" width="102" height="116" rx="8"/>'
++'<text class="t" x="69" y="338" text-anchor="middle">거래</text>'
++'<text class="s" x="69" y="362" text-anchor="middle">/거래</text>'
++'<text class="sm" x="69" y="384" text-anchor="middle">신청 · 수락</text>'
++'<text class="sm" x="69" y="400" text-anchor="middle">직접 주고받기</text>'
++'<rect class="bx" x="129" y="312" width="102" height="116" rx="8"/>'
++'<text class="t" x="180" y="338" text-anchor="middle">진열대</text>'
++'<text class="s" x="180" y="362" text-anchor="middle">무인 판매</text>'
++'<text class="sm" x="180" y="384" text-anchor="middle">우클릭 → 구매</text>'
++'<text class="sm" x="180" y="400" text-anchor="middle">돈은 주인 지갑</text>'
++'<rect class="bx" x="240" y="312" width="102" height="116" rx="8"/>'
++'<text class="t" x="291" y="338" text-anchor="middle">의뢰</text>'
++'<text class="s" x="291" y="362" text-anchor="middle">보상 예치</text>'
++'<text class="sm" x="291" y="384" text-anchor="middle">납품하면 지급</text>'
++'<text class="sm" x="291" y="400" text-anchor="middle">기한 지나면 환급</text>'
++'</svg>';
+
+const SVG_CHAT = '<svg viewBox="0 0 360 300" role="img" aria-label="채팅 범위: 지역 채팅은 같은 차원 200블록 안, 전체 채팅은 모두">'
++'<circle class="zone" cx="140" cy="150" r="122"/>'
++'<text class="tg" x="140" y="52" text-anchor="middle">[지역] 반경 200블록</text>'
++'<text class="sm" x="140" y="68" text-anchor="middle">같은 차원 안에서만</text>'
++'<circle class="dot-me" cx="140" cy="150" r="10"/>'
++'<text class="t" x="140" y="180" text-anchor="middle">나</text>'
++'<circle class="dot-in" cx="82" cy="118" r="8"/>'
++'<circle class="dot-in" cx="200" cy="208" r="8"/>'
++'<circle class="dot-in" cx="96" cy="222" r="8"/>'
++'<text class="sm" x="140" y="252" text-anchor="middle">원 안: 지역·전체 모두 받음</text>'
++'<circle class="dot-out" cx="306" cy="60" r="8"/>'
++'<text class="sm" x="306" y="84" text-anchor="middle">멀리 있는 유저</text>'
++'<rect class="bxd" x="272" y="186" width="80" height="70" rx="8"/>'
++'<circle class="dot-out" cx="312" cy="212" r="8"/>'
++'<text class="sm" x="312" y="240" text-anchor="middle">다른 차원</text>'
++'<text class="to" x="312" y="282" text-anchor="middle">[전체]만 받음</text>'
++'<text class="to" x="306" y="108" text-anchor="middle">[전체]만 받음</text>'
++'</svg>';
+
+page('structure','서버 구조 한눈에 보기','서버가 어떻게 짜여 있고, 성장·경제·채팅이 어떤 흐름으로 이어지는지 그림으로 봅니다.',[
+ ['배포 구조', '<figure class="fig">'+SVG_DEPLOY+'<figcaption>서버와 클라이언트는 같은 통합 JAR를 씁니다</figcaption></figure>' + UL([
+   '서버는 Forge 47.4.29에서 통합 JAR <b>mam-modpack-0.9.4</b>를 돌립니다. 모드 83개가 이 안에 들어 있습니다.',
+   '<b>MMCore</b>는 경제·상점·NPC를, <b>mam-unified 0.9.4</b>는 생태·성장·텔레포트·도움말·보안을 맡습니다.',
+   '<b>mam-obt-plus 1.0.0</b>은 이번 현장 요청을 반영한 모듈입니다. 채팅 채널, 진열대, 의뢰, 성장 상태창, 상자 정리, 레시피 테마 버튼, 관리자 도구, 한글 명령 등이 여기 있습니다.',
+   '서버에는 antixray, WorldEdit, 운영 보조 모드 4종이 따로 있습니다. 클라이언트에는 필요 없습니다.',
+   '클라이언트(Prism)는 같은 통합 JAR에 Xaero 미니맵 Fair Play 24.2.0을 더합니다.'
+ ])],
+ ['성장 흐름', '<figure class="fig">'+SVG_PROG+'<figcaption>사냥으로 번 경험치로 능력치를 사고, 시험으로 단계를 올립니다</figcaption></figure>' + '<p>자세한 내용은 '+L('growth-xp','경험치와 /성장')+', '+L('stages','분야 단계·진영')+', '+L('exam','승급 시험')+'에 있습니다.</p>'],
+ ['경제 흐름', '<figure class="fig">'+SVG_ECON+'<figcaption>모든 결제는 지갑을 거칩니다</figcaption></figure>' + UL([
+   '상점에서 사고팔면 지갑 잔액이 바로 바뀝니다.',
+   '은행은 은행 시설에서만 넣고 뺍니다. 은행 잔액은 사망해도 보호됩니다.',
+   '우편은 어디서나 보지만 물품은 우체통에서 받습니다.',
+   '유저끼리는 '+L('trade','거래')+', '+L('stand','진열대')+', '+L('bounty','의뢰')+'로 주고받습니다.'
+ ])],
+ ['채팅 채널', '<figure class="fig">'+SVG_CHAT+'<figcaption>지역 채팅은 같은 차원 200블록 안에만 갑니다</figcaption></figure>' + T(['채널','받는 사람'],[
+   ['[전체]','모든 접속자'],
+   ['[지역]','같은 차원, 200블록 안'],
+   ['앞에 !','이번 한 줄만 반대쪽 채널']
+ ]) + '<p>자세한 내용은 '+L('chat','채팅')+'에 있습니다.</p>']
+]);
+
+/* ===== 필드 사냥 ===== */
+page('hunting-grounds','사냥터','오버월드 곳곳의 사냥터와 사냥 보상 규칙입니다.',[
+ ['사냥터 개요', UL([
+   '오버월드에 사냥터 104곳과 몹이 적게 나오는 저밀도 구역 17곳이 있습니다.',
+   '지역마다 테마와 권장 난도가 다릅니다.',
+   '위험한 서식지는 구조물로 알아볼 수 있습니다.',
+   '거점에서 멀다고 무조건 어려워지지는 않습니다.'
+ ])],
+ ['사냥 골드와 전리품', '<p>사냥 골드와 전용 전리품은 <b>그 사냥터의 지정 몹</b>을 잡아야 나옵니다. 레벨이 붙은 몹이라도 지정 몹이 아니면 추가 골드나 전용 드롭이 없습니다.</p>' + TIP('예: 등록 입문 사냥터에서 혼자 Lv.4 지정 일반몹을 직접 잡아 전액 지급 조건을 채우면 기준 보상은 13G입니다.') + W('필드에서 엔더맨을 잡고 골드를 못 받은 것은 정상일 수 있습니다.')],
+ ['서식지 전리품 (Lv11~50)', '<p>레벨 11~50 구간에는 서식지별 전리품표가 있습니다. 서식지 구역 안에서 생긴 몹에게만 적용됩니다. 예를 들어 북쪽 눈 숲 가장자리 N-01은 와일든 디펜더가 나오는 Lv11~17 서식지입니다.</p>'],
+ ['진입 안내', '<p>사냥터에 들어가면 지형 안내와 적정 레벨 문구가 뜹니다. 문구가 너무 일찍 뜨거나 뜨지 않으면 좌표와 함께 제보해 주세요.</p>'],
+ ['파티 사냥', '<p>같은 파티에서 전투에 실제로 기여한 사람끼리 전투 경험치를 나눕니다. 두 사람이 같은 몹을 때려 잡았는데 막타를 친 사람만 받았다면, 두 사람의 '+C('/성장 상태')+'가 얼마나 변했는지 적어 제보해 주세요.</p>']
+]);
+
+page('mob-levels','몹 레벨','어떤 몹에 레벨이 붙고, 레벨이 무엇을 바꾸는지입니다.',[
+ ['레벨이 붙는 몹', UL([
+   '야생에서 자연 생성된 일반 적대몹',
+   '구조물이나 순찰에서 나온 약탈자',
+   '사냥터에 등록된 지정 몹'
+ ])],
+ ['레벨과 보상', '<p>레벨이 붙었다고 해서 사냥 골드나 전용 전리품이 생기지는 않습니다. 보상은 사냥터의 지정 몹 표를 따릅니다. '+L('hunting-grounds','사냥터')+' 참고.</p>'],
+ ['제보해 주세요', W('야생 엔더맨이나 약탈자에게 레벨 표시가 없으면 몹 이름과 좌표를 알려 주세요. 백팩을 메고 여러 버프를 두른 몹이 새로 나타나도 제보해 주세요(이 기능은 꺼 두었습니다).')]
+]);
+
+page('elite-special','정예·특별 개체','일반 몹보다 강한 정예와 특별 개체를 알아보는 법입니다.',[
+ ['눈으로 구분하기', T(['종류','표시'],[
+   ['정예','<b style="color:#4fb8e8">하늘색 이름</b>. 이름이 늘 보입니다'],
+   ['특별 개체','<b style="color:var(--gold)">금색 굵은 이름</b> + 윤곽선(발광) + 머리 위 푸른 불꽃 입자']
+ ]) + '<p>표시만 바뀌고 능력치와 이름 내용은 그대로입니다.</p>'],
+ ['특별 개체가 되는 조건', '<p>조건을 채운 정예에게만 진화 판정이 돌아가고, 한 번에 0.1% 확률입니다. 특별 개체를 좀처럼 못 만나는 것은 의도한 설정입니다.</p>'],
+ ['멀리서 찾기', TIP('특별 개체는 윤곽선이 있어 벽 너머로도 보입니다. 푸른 불꽃이 보이면 파티를 모아 상대하세요.')]
+]);
+
+page('field-boss','필드 보스','정해진 자리에 나타나는 필드 보스입니다.',[
+ ['보스 종류', '<p>필드 보스는 프로스트모, 움부티, 히드라, 사이클롭스입니다. 운영진이 등록한 고정 지점에 나타납니다.</p>'],
+ ['다시 나오는 방식', UL([
+   '보스가 있는 청크가 불러와지면 보스가 나옵니다.',
+   '처치하면 지점마다 정해진 대기 시간이 지난 뒤 같은 자리에 다시 나옵니다.',
+   '대기 시간이 정해지지 않은 지점은 다시 나오지 않습니다.'
+ ]) + '<p>보스 위치와 대기 시간은 공지로 안내합니다. '+CHECK+'</p>'],
+]);
+
+/* ===== 생활 ===== */
+page('farming-cooking','농사·요리','농사와 요리로 생활 경험치와 골드를 버는 방법입니다.',[
+ ['주요 모드', '<p>Farmer\'s Delight, Croptopia, Brewin\' 계열 모드가 들어 있습니다. 인벤토리 왼쪽 <b>농사·요리</b> 테마 버튼으로 관련 레시피를 모아 볼 수 있습니다.</p>'],
+ ['생활 경험치', T(['활동','경험치'],[
+   ['크롭토피아 사과·바나나 우클릭 수확','잎 블록 한 곳당 0.25'],
+   ['바닐라 화로 직접 투입 + 직접 수령','결과물당 0.25'],
+   ['한쪽만 직접','결과물당 0.05'],
+   ['양쪽 모두 호퍼','0']
+ ],'wrap1') + TIP('열매가 여러 개 한꺼번에 나와도 한 번으로 셉니다. 정상 수확 후에도 생활 XP가 그대로면 작물 이름과 수확 방법을 제보해 주세요.')],
+ ['번 경험치 쓰기', '<p>생활 경험치로 체력을 바로 사거나, 생활 4 → 전투 1 비율로 바꿔 공격·방어를 살 수 있습니다. '+L('growth-xp','경험치와 /성장')+' 참고.</p>'],
+ ['팔기', '<p>작물과 요리는 공식 상점, '+L('stand','진열대')+', '+L('bounty','의뢰')+'로 팔 수 있습니다.</p>']
+]);
+
+page('mining','채광','광석은 그렉텍 광맥에서 찾습니다.',[
+ ['광석 찾기', UL([
+   '이 서버는 그렉텍 설정이라 바닐라 광물이 나오지 않습니다.',
+   '광석은 그렉텍 광맥으로 몰려 있습니다. 한 군데를 찾으면 주변에 같은 광맥이 이어집니다.',
+   '초반 기초 재료는 공식 상점과 사냥터 드롭으로도 구할 수 있습니다.'
+ ])],
+ ['엑스레이 방지', W('서버에 엑스레이 방지가 들어 있습니다. 광석 가림 모드나 투시 자원팩은 쓰지 마세요. 짧은 시간에 귀한 광석을 지나치게 많이 캐면 운영진에게 알림이 갑니다.')],
+ ['레시피 보기', '<p>인벤토리 왼쪽 <b>광물</b> 테마 버튼을 누르면 광석·원석·주괴·보석·저장 블록 레시피를 모아 봅니다.</p>'],
+ ['단계 잠금', '<p>일부 기계와 도구는 분야 단계가 있어야 만들거나 쓸 수 있습니다. '+L('stages','분야 단계·진영')+' 참고.</p>']
+]);
+
+/* ===== 기계 ===== */
+page('tech','기계 (GregTech·AE2)','기계 분야의 주요 모드와 단계 잠금입니다.',[
+ ['주요 모드', T(['모드','하는 일'],[
+   ['GregTech (gtceu)','전압 단계에 따라 올라가는 본격 공업. 광맥도 그렉텍입니다'],
+   ['AE2 · ExtendedAE','디지털 저장과 자동 제작']
+ ],'wrap1') + '<p>인벤토리 왼쪽 <b>기계</b> 테마 버튼으로 이 모드들의 레시피를 모아 봅니다.</p>'],
+ ['시작은 기초 생산부터', '<p>기계 분야는 기초 생산부터 시작합니다. 마법과 함께 키워도 되고, 도중에 바꿔도 진행은 유지됩니다.</p>'],
+ ['그렉텍 기계와 단계', '<p>그렉텍 기계 블록은 전압 접두어로 단계가 걸립니다. LV 기계는 LV 단계부터 쓰고, MV 이상은 기계 분야 단계가 필요합니다. HV부터는 기계 진영도 필요합니다.</p>' + W('단계가 모자라면 만들기·설치·사용이 막힙니다. 막힌 메시지가 나오면 '+C('/진영')+'과 성장 단계를 먼저 확인하세요.')],
+ ['다음 단계로', '<p>단계는 '+L('exam','승급 시험')+'으로 올립니다.</p>']
+]);
+
+/* ===== 마법 ===== */
+page('magic','마법 (Ars Nouveau·Iron\'s Spells·Botania 등)','마법 분야의 주요 모드와 주문 티어입니다.',[
+ ['주요 모드', '<p>Ars Nouveau, Iron\'s Spells \'n Spellbooks, Botania, Blood Magic, Occultism, Mahou Tsukai가 들어 있습니다. 인벤토리 왼쪽 <b>마법</b> 테마 버튼으로 레시피를 모아 봅니다.</p>'],
+ ['시작은 기초 활용부터', '<p>마법 분야는 기초 활용부터 시작합니다. MV를 마칠 때까지는 기계와 함께 키울 수 있습니다.</p>'],
+ ['마법 미사일 티어', T(['주문','쓸 수 있는 때'],[
+   ['마법 미사일 I','입문부터'],
+   ['마법 미사일 II~III','마법 LV'],
+   ['마법 미사일 IV','마법 MV']
+ ]) + '<p>주문 시전, 글리프, 의식 시작에도 단계 잠금이 걸립니다. 피해 글리프의 증폭은 2번까지 겹칠 수 있습니다.</p>'],
+ ['알려진 문제', UL([
+   '마법 미사일 VII이 일부 일반 야생 몹에게 의도보다 약하게 들어갑니다.',
+   '대마법사 마도서에서 투사체 → 피해 → 증폭 → 증폭 조합이 막힙니다.'
+ ]) + TIP('위 두 가지는 이미 알고 있습니다. 입문 주문까지 막히거나 다른 주문에서 비슷한 일이 생기면 제보해 주세요.')],
+ ['제보할 때', '<p>마법 LV를 달성했는데 미사일 II에 계속 티어 부족 메시지가 뜨면 버그입니다. 화면 문구와 주문 이름을 알려 주세요. 같은 레벨 몹을 잡는 데 몇 번 시전했는지, 마나 회복을 얼마나 기다렸는지도 도움이 됩니다.</p>']
+]);
+
+/* ===== 전투 무기 ===== */
+page('weapons','전투 무기 (총기·검·티어)','무기 사용 단계와 숙련, 수선 규칙입니다.',[
+ ['주요 모드', '<p>총기는 Scorched Guns, 검은 Simply Swords 등이 들어 있습니다. 인벤토리 왼쪽 <b>전투</b> 테마 버튼으로 무기 레시피를 모아 봅니다.</p>'],
+ ['무기 티어', '<p>장비를 얻었더라도 쓰려면 단계가 필요합니다. 총·탄약·글리프·주문·장착품·설치형 포탑 모두 실제로 쓸 때 자격을 검사합니다.</p>' + T(['단계','쓸 수 있는 것'],[
+   ['입문','철검, 일반 활, 머스킷, 연발 머스킷, 마법 미사일 I'],
+   ['마법 LV','마법 미사일 II~III'],
+   ['마법 MV','마법 미사일 IV']
+ ],'wrap1') + '<p>그 밖의 무기 단계는 밸런스 조정 중입니다. '+CHECK+'</p>'],
+ ['숙련', UL([
+   '무기는 쓸수록 숙련이 오릅니다.',
+   '머스킷 숙련은 쏜 총 한 자루마다 따로 쌓입니다.',
+   '기본탄 기준 숙련 0→100에서 머스킷 피해는 12→18, 연발 머스킷은 7.5→11.25로 오릅니다.'
+ ])],
+ ['수선(Mending)', '<p>낚시와 몹 드롭(필드 드롭 포함)으로 나온 아이템에서는 수선 마법부여가 빠집니다. 수선만 붙어 있던 마법부여 책은 <b>내구성 I</b> 책으로 바뀝니다. 상자 전리품·거래·제작으로 얻는 것은 그대로입니다.</p>'],
+ ['제보할 때', W('조건을 갖추고 탄약까지 장전했는데 입문 머스킷 발사가 잠기면 버그입니다. 같은 종류·레벨의 몹을 잡는 데 몇 발이 들었는지, 재장전을 얼마나 기다렸는지 적어 주시면 밸런스 비교에 씁니다.')]
+]);
+
+/* ---------- 순서 ---------- */
+const ORDER = [];
+CATS.forEach(c => c.pages.forEach(id => { P[id].cat = c.id; ORDER.push(id); }));
+const CATMAP = {}; CATS.forEach(c => CATMAP[c.id] = c);
+
+/* ---------- 검색 색인 ---------- */
+const strip = h => h.replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const INDEX = [];
+ORDER.forEach(id => { const p = P[id]; INDEX.push({href:'#'+id, title:p.title, sub:CATMAP[p.cat].name, text:strip(p.desc+' '+p.secs.map(s=>s[0]+' '+s[1]).join(' '))}); });
+CATS.forEach(c => INDEX.push({href:'#cat-'+c.id, title:c.name, sub:'분류', text:c.desc}));
+
+/* ---------- 사이드바 ---------- */
+const side = document.getElementById('side');
+function buildSide(){
+  let h = '<h2>전체 메뉴</h2>';
+  let last = '';
+  CATS.forEach(c => {
+    if (c.b !== last){ h += '<div class="bundle">'+c.b+'</div>'; last = c.b; }
+    h += '<details open data-cat="'+c.id+'"><summary>'+c.name+'</summary>'
+      + c.pages.map(id => '<a class="lk" data-id="'+id+'" href="#'+id+'">'+P[id].title+'</a>').join('')
+      + '</details>';
+  });
+  side.innerHTML = h;
+}
+buildSide();
+
+/* ---------- 화면 ---------- */
+const doc = document.getElementById('doc');
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function card(href, ic, title, desc, em, key){
+  return '<a class="card'+(key?' key':'')+'" href="'+href+'"><div class="ic">'+ic+'</div><b>'+title+'</b><span>'+desc+'</span>'+(em?'<em>'+em+'</em>':'')+'</a>';
+}
+
+function renderHome(){
+  let h = '<section class="hero"><h1>M&M 오픈베타 가이드북</h1><p class="lead" style="margin:0">M&M은 Minecraft 1.20.1 Forge 모드팩 서버입니다. 같은 사냥터에서 출발해도 공장, 마법, 농사·요리 중 원하는 길로 성장할 수 있습니다. 처음이라면 아래 핵심 가이드부터 읽어 보세요.</p></section>';
+  h += '<h2 class="sec-t">핵심 가이드</h2><div class="grid">'
+    + card('#first-steps','1','처음 하는 일','시작 물품 확인부터 첫 사냥까지 순서대로','바로 가기',true)
+    + card('#connect','2','접속 방법 (Prism)','Prism Launcher 설치와 모드팩 가져오기','바로 가기',true)
+    + card('#growth-xp','3','경험치와 /성장','K키 상태창으로 체력·공격·방어 사기','바로 가기',true)
+    + card('#structure','4','서버 구조 한눈에 보기','배포·성장·경제·채팅 흐름을 그림으로','바로 가기',true)
+    + '</div>';
+  h += '<h2 class="sec-t">처음 오셨다면</h2><div class="chips">'
+    + [['server-info','서버 정보·규칙'],['controls','조작 단축키'],['chat','채팅'],['wallet-shop','지갑·상점'],['stand','진열대'],['hunting-grounds','사냥터'],['report','제보하는 법']]
+      .map(x=>'<a class="chip" href="#'+x[0]+'">'+x[1]+'</a>').join('')
+    + '</div>';
+  let last = '';
+  CATS.forEach(c => {
+    if (c.b !== last){ if (last) h += '</div>'; h += '<div class="bdl">'+c.b+'</div><div class="grid">'; last = c.b; }
+    h += card('#cat-'+c.id, c.ic, c.name, c.desc, '가이드 '+c.pages.length+'개');
+  });
+  h += '</div>';
+  h += footer();
+  doc.innerHTML = h;
+}
+
+function renderCat(c){
+  let h = '<div class="crumb"><a href="#home">홈</a><i>›</i>'+c.name+'</div>'
+    + '<h1>'+c.name+'</h1><p class="lead">'+c.desc+' · 가이드 '+c.pages.length+'개</p><div class="grid">';
+  c.pages.forEach((id,i) => { const p = P[id]; h += card('#'+id, String(i+1), p.title, p.desc); });
+  h += '</div>' + footer();
+  doc.innerHTML = h;
+}
+
+function renderPage(p){
+  const c = CATMAP[p.cat];
+  let h = '<div class="crumb"><a href="#home">홈</a><i>›</i><a href="#cat-'+c.id+'">'+c.name+'</a><i>›</i>'+p.title+'</div>'
+    + '<h1>'+p.title+'</h1><p class="lead">'+p.desc+'</p>';
+  h += '<nav class="toc"><b>목차</b><ol>'+p.secs.map((s,i)=>'<li><a href="#'+p.id+'" data-sec="sec-'+(i+1)+'">'+s[0]+'</a></li>').join('')+'</ol></nav>';
+  p.secs.forEach((s,i) => { h += '<h3 id="sec-'+(i+1)+'"><span class="n">'+(i+1)+'.</span>'+s[0]+'</h3>'+s[1]; });
+  const k = ORDER.indexOf(p.id);
+  const pv = ORDER[k-1], nx = ORDER[k+1];
+  h += '<div class="pn">'
+    + (pv ? '<a href="#'+pv+'"><small>이전</small>'+P[pv].title+'</a>' : '')
+    + (nx ? '<a class="nx" href="#'+nx+'"><small>다음</small>'+P[nx].title+'</a>' : '')
+    + '</div>' + footer();
+  doc.innerHTML = h;
+}
+
+function footer(){
+  return '<div class="foot">M&M 오픈베타 가이드북 · 서버 자료와 안내문을 바탕으로 정리했습니다. "(운영진 확인 중)" 표시는 아직 확정되지 않은 내용입니다.</div>';
+}
+
+function route(){
+  const id = (location.hash.replace(/^#\/?/,'') || 'home');
+  document.body.classList.remove('nav-open');
+  if (id.indexOf('cat-') === 0 && CATMAP[id.slice(4)]) renderCat(CATMAP[id.slice(4)]);
+  else if (P[id]) renderPage(P[id]);
+  else renderHome();
+  side.querySelectorAll('.lk').forEach(a => a.classList.toggle('on', a.dataset.id === id));
+  const curCat = P[id] ? P[id].cat : (id.indexOf('cat-')===0 ? id.slice(4) : null);
+  if (curCat) { const d = side.querySelector('details[data-cat="'+curCat+'"]'); if (d) d.open = true; }
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+
+doc.addEventListener('click', e => {
+  const a = e.target.closest('a[data-sec]');
+  if (!a) return;
+  e.preventDefault();
+  const t = document.getElementById(a.dataset.sec);
+  if (t) t.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/* ---------- 메뉴 서랍 ---------- */
+document.getElementById('menuBtn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+document.getElementById('scrim').addEventListener('click', () => document.body.classList.remove('nav-open'));
+
+/* ---------- 검색 ---------- */
+const q = document.getElementById('q'), sr = document.getElementById('sr');
+let sel = -1;
+function search(){
+  const v = q.value.trim().toLowerCase();
+  sel = -1;
+  if (!v){ sr.classList.remove('on'); sr.innerHTML=''; return; }
+  const words = v.split(/\s+/);
+  const res = [];
+  INDEX.forEach(it => {
+    const tl = it.title.toLowerCase(), tx = it.text.toLowerCase();
+    let score = 0;
+    for (const w of words){
+      const inT = tl.indexOf(w) >= 0, inX = tx.indexOf(w) >= 0;
+      if (!inT && !inX) return;
+      score += inT ? 10 : 1;
+    }
+    const pos = tx.indexOf(words[0]);
+    let snip = pos >= 0 ? it.text.substr(Math.max(0,pos-28), 90) : it.text.substr(0,90);
+    snip = esc(snip);
+    words.forEach(w => { if (!w) return; const re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'); snip = snip.replace(re, m => '<mark>'+m+'</mark>'); });
+    res.push({it, score, snip});
+  });
+  res.sort((a,b) => b.score - a.score);
+  sr.innerHTML = res.length ? res.slice(0,12).map(r => '<a href="'+r.it.href+'"><b>'+esc(r.it.title)+' <small style="color:var(--muted);font-weight:400">· '+r.it.sub+'</small></b><span>'+(r.snip.length?'… '+r.snip+' …':'')+'</span></a>').join('') : '<div class="none">찾는 내용이 없습니다. 다른 낱말로 검색해 보세요.</div>';
+  sr.classList.add('on');
+}
+q.addEventListener('input', search);
+q.addEventListener('focus', () => { if (q.value.trim()) search(); });
+q.addEventListener('keydown', e => {
+  const items = sr.querySelectorAll('a');
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    if (!items.length) return;
+    e.preventDefault();
+    sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+    items.forEach((a,i) => a.classList.toggle('sel', i === sel));
+  } else if (e.key === 'Enter'){
+    const a = items[sel >= 0 ? sel : 0];
+    if (a){ location.hash = a.getAttribute('href'); close(); q.blur(); }
+  } else if (e.key === 'Escape'){ close(); q.blur(); }
+});
+function close(){ sr.classList.remove('on'); }
+sr.addEventListener('click', e => { if (e.target.closest('a')){ close(); q.value=''; } });
+document.addEventListener('click', e => { if (!e.target.closest('.search')) close(); });
+
+/* ---------- 테마 ---------- */
+const root = document.documentElement, ico = document.getElementById('themeIco');
+const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON = '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';
+function isDark(){
+  const t = root.getAttribute('data-theme');
+  if (t) return t === 'dark';
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function paintIcon(){ ico.innerHTML = isDark() ? SUN : MOON; }
+try { const saved = localStorage.getItem('mm-guide-theme'); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch(e){}
+paintIcon();
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try { localStorage.setItem('mm-guide-theme', next); } catch(e){}
+  paintIcon();
+});
+if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintIcon); } catch(e){} }
+
+route();
+})();
+</script>
+
+
+
+</html>
