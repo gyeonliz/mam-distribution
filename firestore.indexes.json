@@ -1,0 +1,16 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "posts",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {"fieldPath": "category", "order": "ASCENDING"},
+        {"fieldPath": "createdAt", "order": "DESCENDING"}
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    {"collectionGroup": "posts", "fieldPath": "body", "indexes": []},
+    {"collectionGroup": "comments", "fieldPath": "body", "indexes": []}
+  ]
+}

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>유저 정보공유 · M&amp;M 가이드북</title>
+  <script>
+    const id = new URLSearchParams(location.search).get('post');
+    const route = id && /^[A-Za-z0-9_-]{1,80}$/.test(id) ? '#community/' + id : '#community';
+    location.replace(new URL('../' + route, location.href));
+  </script>
+</head>
+<body><a href="../#community">유저 정보공유 게시판 열기</a></body>
+</html>

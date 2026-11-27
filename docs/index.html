@@ -10,7 +10,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{
+  color-scheme:light;
   --bg:#f5f6f8; --surface:#ffffff; --surface-2:#f0f2f5; --border:#dde1e7;
+  --scroll-thumb:#9da9bb; --scroll-hover:#748399;
   --text:#1d2330; --muted:#5f6878; --accent:#2f6fde; --accent-soft:#e6eefc;
   --warn:#b5530f; --warn-bg:#fdf1e6; --warn-line:#f0b27a;
   --tip:#1f7a4d; --tip-bg:#e7f5ee; --tip-line:#86cfa9;
@@ -20,7 +22,9 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
+    color-scheme:dark;
     --bg:#14171c; --surface:#1b1f26; --surface-2:#222731; --border:#2f3541;
+    --scroll-thumb:#485469; --scroll-hover:#62748e;
     --text:#e6e9ef; --muted:#9aa3b2; --accent:#6ea0ff; --accent-soft:#1f2b44;
     --warn:#f0a35e; --warn-bg:#2c2219; --warn-line:#7a4a22;
     --tip:#6fd3a0; --tip-bg:#17291f; --tip-line:#2c6a4a;
@@ -30,7 +34,9 @@
   }
 }
 :root[data-theme="dark"]{
+  color-scheme:dark;
   --bg:#14171c; --surface:#1b1f26; --surface-2:#222731; --border:#2f3541;
+  --scroll-thumb:#485469; --scroll-hover:#62748e;
   --text:#e6e9ef; --muted:#9aa3b2; --accent:#6ea0ff; --accent-soft:#1f2b44;
   --warn:#f0a35e; --warn-bg:#2c2219; --warn-line:#7a4a22;
   --tip:#6fd3a0; --tip-bg:#17291f; --tip-line:#2c6a4a;
@@ -39,7 +45,14 @@
   --svg-box:#1f242d; --svg-box2:#232c3b; --svg-line:#6b7588; --svg-text:#e6e9ef; --svg-sub:#9aa3b2;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
+html,.side,.sr,.community-view dialog,.community-view textarea{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:var(--scroll-hover)}
+::-webkit-scrollbar-button{display:none}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -68,6 +81,8 @@ button{font:inherit;color:inherit}
 .ibtn{width:38px;height:38px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);display:grid;place-items:center;cursor:pointer;flex:none}
 .ibtn svg{width:18px;height:18px;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round}
 .menu-btn{display:none}
+.tools{display:flex;align-items:center;gap:10px}
+.community-link{white-space:nowrap;font-size:14px;font-weight:700;padding:6px 4px}
 
 /* layout */
 .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
@@ -83,6 +98,7 @@ button{font:inherit;color:inherit}
 .side .lk{display:block;padding:5px 8px 5px 20px;font-size:13.5px;color:var(--muted);border-radius:7px}
 .side .lk:hover{background:var(--surface-2);color:var(--text);text-decoration:none}
 .side .lk.on{background:var(--accent-soft);color:var(--accent);font-weight:500}
+.side .community-nav{padding-left:8px;margin-bottom:12px;font-weight:700}
 .side .cat-lk{display:block;padding:4px 8px 4px 20px;font-size:12.5px;color:var(--muted)}
 .scrim{display:none}
 main{min-width:0;padding:24px 32px 60px}
@@ -186,6 +202,7 @@ svg .to{fill:var(--gold);font-size:12px;font-weight:700;font-family:"Noto Sans K
   .side{top:0}
 }
 </style>
+<link rel="stylesheet" href="./community/board.css">
 
 
 <header class="hd">
@@ -197,13 +214,21 @@ svg .to{fill:var(--gold);font-size:12px;font-weight:700;font-family:"Noto Sans K
       <input id="q" type="search" placeholder="가이드 검색 (예: 진열대, 역마, 성장)" autocomplete="off" aria-label="가이드 검색">
       <div class="sr" id="sr"></div>
     </div>
-    <div class="tools"><button class="ibtn" id="themeBtn" aria-label="밝게/어둡게 바꾸기"><svg viewBox="0 0 24 24" id="themeIco"></svg></button></div>
+    <div class="tools">
+      <a class="community-link" href="#community">유저 정보공유</a>
+      <button class="ibtn" id="themeBtn" aria-label="밝게/어둡게 바꾸기"><svg viewBox="0 0 24 24" id="themeIco"></svg></button>
+    </div>
   </div>
 </header>
 <div class="wrap">
   <nav class="side" id="side" aria-label="전체 메뉴"></nav>
   <div class="scrim" id="scrim"></div>
-  <main id="main"><div class="doc" id="doc"></div></main>
+  <main id="main">
+    <div class="doc" id="doc"></div>
+    <section id="community-view" class="community-view" aria-label="유저 정보공유" hidden>
+      <p role="status">게시판을 불러오는 중입니다.</p>
+    </section>
+  </main>
 </div>
 
 <script>
@@ -947,11 +972,12 @@ const strip = h => h.replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/
 const INDEX = [];
 ORDER.forEach(id => { const p = P[id]; INDEX.push({href:'#'+id, title:p.title, sub:CATMAP[p.cat].name, text:strip(p.desc+' '+p.secs.map(s=>s[0]+' '+s[1]).join(' '))}); });
 CATS.forEach(c => INDEX.push({href:'#cat-'+c.id, title:c.name, sub:'분류', text:c.desc}));
+INDEX.push({href:'#community', title:'유저 정보공유', sub:'게시판', text:'팁 공략 질문 답변 자유 공유'});
 
 /* ---------- 사이드바 ---------- */
 const side = document.getElementById('side');
 function buildSide(){
-  let h = '<h2>전체 메뉴</h2>';
+  let h = '<h2>전체 메뉴</h2><a class="lk community-nav" data-id="community" href="#community">유저 정보공유</a>';
   let last = '';
   CATS.forEach(c => {
     if (c.b !== last){ h += '<div class="bundle">'+c.b+'</div>'; last = c.b; }
@@ -965,6 +991,7 @@ buildSide();
 
 /* ---------- 화면 ---------- */
 const doc = document.getElementById('doc');
+const community = document.getElementById('community-view');
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 function card(href, ic, title, desc, em, key){
@@ -1022,11 +1049,31 @@ function footer(){
 
 function route(){
   const id = (location.hash.replace(/^#\/?/,'') || 'home');
+  const boardRoute = /^community(?:\/[A-Za-z0-9_-]{1,80})?$/.test(id);
+  const wasBoard = !community.hidden;
+  community.hidden = !boardRoute;
+  doc.hidden = boardRoute;
   document.body.classList.remove('nav-open');
+  const activeId = boardRoute ? 'community' : id;
+  side.querySelectorAll('.lk').forEach(a => {
+    const active = a.dataset.id === activeId;
+    a.classList.toggle('on', active);
+    if (active) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  if (boardRoute) {
+    if (!wasBoard) window.scrollTo(0,0);
+    import('./community/board.js').then(({showCommunity}) => {
+      if (!community.hidden) return showCommunity(community);
+    }).catch(() => {
+      if (!community.hidden) community.querySelector('[role="status"]').textContent = '게시판을 불러오지 못했습니다. 다시 열어 주세요.';
+    });
+    return;
+  }
+  if (wasBoard) community.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
   if (id.indexOf('cat-') === 0 && CATMAP[id.slice(4)]) renderCat(CATMAP[id.slice(4)]);
   else if (P[id]) renderPage(P[id]);
   else renderHome();
-  side.querySelectorAll('.lk').forEach(a => a.classList.toggle('on', a.dataset.id === id));
   const curCat = P[id] ? P[id].cat : (id.indexOf('cat-')===0 ? id.slice(4) : null);
   if (curCat) { const d = side.querySelector('details[data-cat="'+curCat+'"]'); if (d) d.open = true; }
   window.scrollTo(0,0);

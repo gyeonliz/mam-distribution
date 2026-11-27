@@ -1,0 +1,98 @@
+    <section class="hero" aria-labelledby="board-title">
+      <div class="hero-content">
+        <h1 id="board-title">유저 정보공유</h1>
+        <p>사냥과 제작에서 알게 된 팁을 나누고, 막힌 곳을 함께 풀어보세요.</p>
+      </div>
+      <button class="btn account" id="account" type="button" disabled>Google로 로그인</button>
+      <div class="motif" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <div class="layout">
+      <section class="panel feed" aria-label="게시글 목록">
+        <div class="toolbar">
+          <nav id="categories" class="categories" aria-label="글 분류">
+            <button class="tab" type="button" data-category="all" aria-pressed="true">전체</button>
+            <button class="tab" type="button" data-category="tips" aria-pressed="false">팁·공략</button>
+            <button class="tab" type="button" data-category="questions" aria-pressed="false">질문·답변</button>
+            <button class="tab" type="button" data-category="share" aria-pressed="false">자유 공유</button>
+          </nav>
+          <button class="btn primary write" id="write" type="button" disabled><span aria-hidden="true">＋</span> 글쓰기</button>
+        </div>
+        <form id="search" role="search" class="search">
+          <label class="sr-only" for="query">제목·내용·닉네임 검색</label>
+          <input id="query" type="search" maxlength="60" placeholder="제목·내용·닉네임 검색" autocomplete="off">
+          <button class="btn subtle" type="submit">검색</button>
+        </form>
+        <p class="notice" id="list-status" role="status">게시판을 불러오는 중입니다.</p>
+        <ul class="posts" id="posts" aria-label="게시글"></ul>
+        <button class="btn more" id="more" type="button" hidden>글 더 보기</button>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel help">
+          <h2>게시판 이용</h2>
+          <p>Google로 로그인한 뒤 게시판에서 사용할 닉네임을 한 번 정하면 글과 댓글을 쓸 수 있어요.</p>
+          <div id="identity" class="identity" hidden>
+            <span class="avatar" id="avatar" aria-hidden="true"></span>
+            <strong id="nickname"></strong>
+            <button class="quiet" id="logout" type="button">로그아웃</button>
+          </div>
+        </section>
+        <section class="panel help guides">
+          <h2>관련 가이드</h2>
+          <a href="#first-steps">첫날 할 일 <span aria-hidden="true">→</span></a>
+          <a href="#wallet-shop">지갑과 상점 <span aria-hidden="true">→</span></a>
+          <a href="#home">가이드북 전체 <span aria-hidden="true">→</span></a>
+        </section>
+      </aside>
+    </div>
+
+  <dialog class="modal compact" id="nickname-dialog" aria-labelledby="nickname-title">
+    <form id="nickname-form">
+      <header class="modal-head"><h2 id="nickname-title">게시판 닉네임 정하기</h2><button class="close" type="button" data-close aria-label="닫기">×</button></header>
+      <label>닉네임<input name="nickname" minlength="2" maxlength="16" pattern="[가-힣A-Za-z0-9_]{2,16}" autocomplete="nickname" required autofocus aria-describedby="nickname-hint"></label>
+      <p id="nickname-hint" class="hint">한글, 영문, 숫자, 밑줄로 2~16자. 글에는 이 닉네임이 표시됩니다.</p>
+      <p class="form-error" role="alert"></p>
+      <footer class="modal-actions"><button class="btn" type="button" data-close>취소</button><button class="btn primary" type="submit">닉네임 등록</button></footer>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="editor-dialog" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <header class="modal-head"><h2 id="editor-title">글쓰기</h2><button class="close" type="button" data-close aria-label="닫기">×</button></header>
+      <label>분류<select name="category" required><option value="tips">팁·공략</option><option value="questions">질문·답변</option><option value="share">자유 공유</option></select></label>
+      <label>제목<input name="title" required minlength="2" maxlength="80" autofocus></label>
+      <label>내용<textarea name="body" required maxlength="4000" rows="8"></textarea></label>
+      <p class="form-error" role="alert"></p>
+      <footer class="modal-actions"><button class="btn" type="button" data-close>취소</button><button class="btn primary" type="submit">등록</button></footer>
+    </form>
+  </dialog>
+
+  <dialog class="modal article-modal" id="article-dialog" aria-labelledby="article-title">
+    <header class="modal-head"><span class="pill" id="article-category"></span><button class="close" type="button" data-close aria-label="닫기" autofocus>×</button></header>
+    <h2 id="article-title"></h2>
+    <div class="article-byline"><p id="article-meta" class="hint"></p><div class="inline-actions"><button class="quiet" id="edit" type="button" hidden>수정</button><button class="quiet danger" id="delete" type="button" hidden>삭제</button></div></div>
+    <p class="article-body" id="article-body"></p>
+    <section class="comments" aria-labelledby="comments-title">
+      <h3 id="comments-title">댓글</h3>
+      <p class="hint" id="comments-status" role="status"></p>
+      <ul id="comments"></ul>
+      <button type="button" class="btn more" id="more-comments" hidden>댓글 더 보기</button>
+      <form id="comment-form">
+        <label for="comment">댓글 쓰기</label>
+        <textarea id="comment" name="body" maxlength="1000" rows="3" required></textarea>
+        <p class="form-error" role="alert"></p>
+        <footer class="modal-actions"><button class="btn primary" type="submit">댓글 등록</button></footer>
+      </form>
+    </section>
+  </dialog>
+
+  <dialog class="modal compact" id="delete-dialog" aria-labelledby="delete-title">
+    <form id="delete-form">
+      <header class="modal-head"><h2 id="delete-title">삭제할까요?</h2><button class="close" type="button" data-close aria-label="닫기">×</button></header>
+      <p id="delete-message"></p>
+      <p class="form-error" role="alert"></p>
+      <footer class="modal-actions"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn destructive" type="submit">삭제</button></footer>
+    </form>
+  </dialog>
+  <p class="toast" id="toast" role="status" hidden></p>
