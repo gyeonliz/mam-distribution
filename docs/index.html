@@ -247,10 +247,10 @@ const CHECK = '<span class="chk">(운영진 확인 중)</span>';
 
 /* ---------- 분류 ---------- */
 const CATS = [
-  {id:'start', b:'시스템', name:'시작하기', ic:'시', desc:'서버 정보, 접속, 조작, 첫날 할 일', pages:['server-info','connect','controls','first-steps','report']},
+  {id:'start', b:'시스템', name:'시작하기', ic:'시', desc:'서버 정보, 접속, 조작, 첫날 할 일', pages:['server-info','connect','release-notes','controls','first-steps','report']},
   {id:'basics', b:'시스템', name:'기본 시스템', ic:'기', desc:'메뉴·HUD, 채팅, 도움말, 우편·은행', pages:['menu-hud','chat','help-commands','mail-bank']},
   {id:'economy', b:'시스템', name:'경제', ic:'경', desc:'지갑과 상점, 유저 간 거래·진열대·의뢰', pages:['wallet-shop','trade','stand','bounty']},
-  {id:'growth', b:'시스템', name:'성장', ic:'성', desc:'경험치와 /성장, 분야 단계와 진영, 승급 시험', pages:['growth-xp','stages','exam']},
+  {id:'growth', b:'시스템', name:'성장', ic:'성', desc:'경험치, 기술 실습, 분야 단계와 진영, 승급 시험', pages:['growth-xp','stages','tech-path','exam']},
   {id:'travel', b:'시스템', name:'이동', ic:'이', desc:'역마, 텔레포트, 선착장', pages:['horse','teleport','harbor']},
   {id:'commands', b:'시스템', name:'명령어 목록', ic:'명', desc:'일반 유저용 안내 명령', pages:['user-commands']},
   {id:'structure', b:'시스템', name:'서버 구조', ic:'구', desc:'배포·성장·경제·채팅 흐름을 그림으로', pages:['structure']},
@@ -264,6 +264,8 @@ const CATS = [
 /* ---------- 문서 ---------- */
 const P = {};
 function page(id, title, desc, secs){ P[id] = {id, title, desc, secs}; }
+const RELEASES = 'https://github.com/gyeonliz/mam-distribution/releases';
+const R097 = '0.9.7부터 사용할 수 있습니다. 적용 시점은 M&amp;M 런처의 <b>서버 요구 버전</b>을 확인하세요.';
 
 /* ===== 시작하기 ===== */
 page('server-info','서버 정보·규칙','M&M 오픈베타가 어떤 서버인지, 꼭 지켜야 할 규칙은 무엇인지 정리했습니다.',[
@@ -272,9 +274,9 @@ page('server-info','서버 정보·규칙','M&M 오픈베타가 어떤 서버인
    ['게임 버전','Minecraft Java Edition 1.20.1'],
    ['모드 로더','Forge 47.4.29'],
    ['Java','64비트 Java 17'],
-   ['런처','Prism Launcher'],
-   ['모드팩','통합 JAR mam-modpack-0.9.4 (모드 83개 내장)'],
-   ['서버 주소','접속 공지에 적힌 주소를 그대로 쓰세요']
+   ['런처','M&amp;M 런처와 Prism Launcher'],
+   ['모드팩','M&amp;M 통합 팩과 Fair Play 미니맵'],
+   ['서버 주소','<code>play.mamcraft.com</code>']
  ]) + '<p>M&M에서는 친구와 같은 사냥터에서 출발해도 한 명은 공장을 짓고, 한 명은 마법을 배우고, 또 한 명은 농사와 요리로 번 골드로 장비를 맞출 수 있습니다.</p>'],
  ['이번 베타에서 알고 싶은 것', '<p>처음 온 분이 원하는 방식으로 성장할 수 있는지, 플레이한 만큼 보상이 돌아오는지를 보고 있습니다. 길을 몰라 진행을 포기한 순간이 있었다면 그것도 알려 주세요. 방법은 '+L('report','제보하는 법')+'에 있습니다.</p>'],
  ['서버 규칙', UL([
@@ -292,23 +294,40 @@ page('server-info','서버 정보·규칙','M&M 오픈베타가 어떤 서버인
  ['신규 보호', '<p>처음 들어온 유저에게는 신규 보호가 걸립니다. '+C('/신규보호')+'로 상태를 보고, '+C('/신규보호 해제')+'로 직접 끌 수 있습니다. 보호 시간과 범위는 명령 화면에서 확인하세요. '+CHECK+'</p>']
 ]);
 
-page('connect','접속 방법 (Prism)','Prism Launcher로 M&M 모드팩을 설치하고 서버에 들어가는 순서입니다.',[
- ['준비물', UL(['PC','Minecraft Java Edition을 플레이할 수 있는 Microsoft 계정','운영진이 공지한 유저용 모드팩 ZIP'])],
- ['1. Prism Launcher 설치', '<p>공식 사이트(prismlauncher.org)에서 운영체제에 맞는 버전을 받으세요. 실행한 뒤 오른쪽 위 <b>계정 → 계정 관리 → Microsoft 추가</b>를 눌러 마인크래프트 계정으로 로그인합니다.</p>'],
- ['2. 모드팩 가져오기', '<p>유저용 ZIP을 내려받고 <b>압축을 풀지 말고</b> 그대로 둡니다. Prism에서 <b>인스턴스 추가 → 가져오기 → 찾아보기</b>를 눌러 ZIP을 고릅니다. 가져오기가 끝나면 목록에 M&M 인스턴스가 생깁니다.</p>' + W('이번 판(0.9.4)의 ZIP 파일 이름과 인스턴스 이름은 접속 공지를 따르세요. 예전 RC3 때 파일은 <code>MAM_RC3_FairPlay_Prism_Client_Fix1.zip</code>이었습니다. '+CHECK)],
- ['3. 메모리 확인', '<p>새로 가져온 M&M에는 최대 메모리 6GiB(6144 MiB)가 자동으로 들어갑니다. 예전에 설치한 분은 게임을 끈 뒤 <b>M&M 우클릭 → 편집 → 설정 → Java → 메모리</b>에서 최대값을 <b>6144 MiB</b>로 바꿔 주세요.</p>' + TIP('예전 안내의 4GiB는 지난 값입니다. 지금 기준은 6GiB입니다.')],
- ['4. 실행과 접속', OL([
-   'M&M 아이콘을 더블클릭합니다. 첫 실행 때는 게임 파일과 Forge를 내려받으니 메인 메뉴가 뜰 때까지 기다립니다.',
+page('connect','접속 방법 (Prism)','처음 한 번 Prism에 모드팩을 가져오면 M&M 런처에서 서버에 맞는 패치를 받을 수 있습니다.',[
+ ['준비물', UL(['PC와 Minecraft Java Edition을 플레이할 수 있는 Microsoft 계정','접속 공지의 유저용 Prism 모드팩 ZIP','Windows에서 <a href="'+RELEASES+'/latest">M&amp;M 런처 ZIP</a>'])],
+ ['1. Prism Launcher 설치', '<p><a href="https://prismlauncher.org/download/">Prism Launcher 공식 다운로드</a>에서 운영체제에 맞는 버전을 받으세요. 오른쪽 위 <b>계정 → 계정 관리 → Microsoft 추가</b>에서 마인크래프트 계정으로 로그인합니다.</p>'],
+ ['2. 모드팩 가져오기', '<p>Prism 모드팩 ZIP을 그대로 둔 채 <b>인스턴스 추가 → 가져오기 → 찾아보기</b>에서 고릅니다. 가져온 M&amp;M 설치본은 <b>Minecraft 1.20.1 · Forge 47.4.29 · 64비트 Java 17</b>을 사용합니다.</p><p>최대 메모리는 M&amp;M 인스턴스의 <b>편집 → 설정 → Java → 메모리</b>에서 확인합니다. 공지 기준은 <b>6144 MiB</b>입니다.</p>'],
+ ['3. M&M 런처에서 업데이트', OL([
+   'M&amp;M 런처 ZIP을 풀고 <b>Start-MAM.exe</b>를 실행합니다.',
+   '<b>새로고침</b>을 누르면 <code>play.mamcraft.com</code>의 요구 버전과 현재 설치본을 확인합니다.',
+   '<b>업데이트</b>가 켜지면 게임을 종료한 뒤 누릅니다. 적용이 끝나면 <b>게임 시작</b>을 누릅니다.',
+   '설치본이 여러 개이거나 자동 인식에 실패하면 <b>설치본 변경</b>에서 실제 사용하는 Prism 설치본을 선택하세요.'
+ ]) + TIP('이전 서버 버전이 운영 중이면 런처도 그 버전의 패치를 사용합니다. 변경 이력은 '+L('release-notes','패치 노트')+'에서 볼 수 있습니다.')],
+ ['4. 게임에서 접속', OL([
+   '첫 실행 때는 게임 파일과 Forge를 내려받습니다. 메인 메뉴가 뜰 때까지 기다립니다.',
    '<b>멀티플레이 → 서버 추가</b>를 누릅니다.',
-   '서버 이름에 <code>M&amp;M</code>, 서버 주소에 공지의 주소를 붙여 넣습니다.',
+   '서버 이름에 <code>M&amp;M</code>, 서버 주소에 <code>play.mamcraft.com</code>을 적습니다.',
    '<b>완료 → M&M → 서버 접속</b>. 다음부터는 저장된 M&M을 더블클릭하면 됩니다.'
  ])],
  ['막힐 때', T(['증상','해결'],[
    ['Java 버전 오류','Prism <b>설정 → Java</b>에서 Java 자동 감지와 Mojang Java 자동 다운로드를 켜고 다시 실행합니다.'],
-   ['모드 버전이 다르다고 나옴','공지에 적힌 이름의 M&M 인스턴스로 실행했는지 확인합니다.'],
+   ['모드 버전이 다르다고 나옴','게임을 종료하고 M&amp;M 런처에서 설치본을 확인한 뒤 새로고침과 업데이트를 실행합니다.'],
    ['그래도 안 됨','오류 문구가 보이는 화면, 게임 닉네임, 시도한 시각을 운영진에게 보냅니다.']
  ],'wrap1')],
  ['클라이언트에 들어 있는 것', '<p>클라이언트는 서버와 <b>같은 통합 JAR</b>에 Xaero 미니맵 Fair Play 24.2.0을 별도 JAR로 더한 구성입니다. 엑스레이 방지나 WorldEdit 같은 서버 전용 모드는 따로 설치하지 않아도 됩니다. 전체 그림은 '+L('structure','서버 구조 한눈에 보기')+'에 있습니다.</p>']
+]);
+
+page('release-notes','패치 노트','버전별 변경 내역입니다. 접속할 때는 런처에서 운영 서버가 요구하는 버전을 확인하세요.',[
+ ['오픈 베타 0.9.7', TIP(R097) + UL([
+   L('tech-path','기술진행')+'에 기계·마법 실습과 승급 준비 안내를 추가했습니다.',
+   L('growth-xp','추가 능력치')+' 11종을 K 성장에 연결하고 기술 페이지 모드를 제거했습니다.',
+   L('stand','진열대')+'에서 여러 상품의 가격과 재고를 보고 묶음 수를 입력해 살 수 있습니다.',
+   '인챈트 장비 사용은 MV부터 열립니다. '+L('teleport','귀환 주문서')+'는 반복 사용할 수 있습니다.',
+   '상점의 마법 미사일 I 이름과 긴 상품명 표기, 일반 필드 몹 총탄의 연속 피격을 수정했습니다.'
+ ]) + '<p><a href="'+RELEASES+'/tag/client-v0.9.7">0.9.7 GitHub 패치 내역</a></p>'],
+ ['오픈 베타 0.9.6', '<p>필드 레벨 안내를 화면 중앙에서 10레벨 단위로 보여 줍니다. 공식 상점 판매에 품목 검색과 1묶음·전량 판매를 추가했습니다.</p><p><a href="'+RELEASES+'/tag/client-v0.9.6">0.9.6 GitHub 패치 내역</a></p>'],
+ ['오픈 베타 0.9.5', '<p>체험 퀘스트, 상점·진열대, 필드 보상과 보호 표시를 갱신했습니다.</p><p><a href="'+RELEASES+'/tag/client-v0.9.5">0.9.5 GitHub 패치 내역</a></p>']
 ]);
 
 page('controls','조작 단축키','M&M에서 새로 쓰는 키와 화면 버튼을 모았습니다.',[
@@ -352,15 +371,16 @@ page('first-steps','처음 하는 일','첫 접속 뒤 순서대로 따라 하�
    C('/성장 상태')+' 또는 K로 전투·생활 경험치를 확인합니다.',
    C('/채팅')+'으로 내 채팅이 전체로 가는지 지역으로 가는지 봅니다.',
    C('/퀘스트')+'에서 일간·주간 퀘스트를 받습니다.',
+   C('/체험퀘스트')+'에서 상점, 이동, 성장 등 서버 기능을 직접 연습할 수 있습니다.',
    '가까운 사냥터로 나가 봅니다. '+L('hunting-grounds','사냥터')+' 참고.'
  ])],
  ['자원은 어디서', '<p>이 서버는 그렉텍 설정이라 바닐라 광물이 나오지 않습니다. 광석은 그렉텍 광맥에서 찾습니다. 초반 기초 재료는 공식 상점과 사냥터 드롭으로도 마련할 수 있습니다. '+L('mining','채광')+' 참고.</p>'],
- ['분야 고르기', '<p>기계는 기초 생산부터, 마법은 기초 활용부터 시작합니다. 원하는 분야부터 하고 언제든 바꿔도 진행은 유지됩니다. MV를 마칠 때까지는 기계와 마법을 함께 키울 수 있습니다. '+L('stages','분야 단계·진영')+' 참고.</p>'],
+ ['분야 고르기', '<p>MV까지는 기계와 마법을 함께 키울 수 있습니다. '+L('tech-path','기술진행')+'에서 지금 자격과 다음 실습을 확인하세요.</p>'],
  ['다시 보고 싶을 때', '<p>첫 접속 안내는 '+C('/안내')+'로 다시 열 수 있습니다.</p>']
 ]);
 
 page('report','제보하는 법','버그와 밸런스 의견을 어디에 어떻게 남기면 되는지 정리했습니다.',[
- ['어디에 남기나', '<p>디스코드 <b>건의사항 및 피드백</b> 채널에 남겨 주세요. 버그인지 밸런스인지 몰라도 괜찮습니다. 스크린샷이나 영상이 없어도 접수합니다.</p>'],
+ ['어디에 남기나', '<p>오류와 튕김은 디스코드 <b>버그 신고소</b>, 개선 제안과 밸런스 의견은 <b>건의사항 및 피드백</b>에 남겨 주세요. 실행이나 리소스팩 오류는 게임의 <code>latest.log</code> 또는 크래시 보고서도 첨부해 주세요.</p>'],
  ['바로 불러야 하는 경우', UL([
    '여러 사람이 동시에 튕길 때',
    '특정 장소에 들어간 뒤 접속할 때마다 튕길 때',
@@ -388,6 +408,8 @@ page('menu-hud','메뉴·HUD','기본 메뉴, 화면 정보, 안내 화면과 �
    [C('/메뉴'),'메인 메뉴 (Shift+F와 같음)'],
    [C('/안내'),'첫 접속 안내 화면을 다시 엽니다'],
    [C('/퀘스트'),'일간·주간 퀘스트 창'],
+   [C('/체험퀘스트'),'서버 생활 체험'],
+   [C('/기술진행'),'기계·마법 실습과 승급 준비 안내'],
    [C('/성장'),'성장 상태창 (K와 같음)'],
    [C('/상점'),'공식 상점'],
    [C('/의뢰'),'유저 의뢰 게시판']
@@ -512,7 +534,8 @@ page('wallet-shop','지갑·상점','골드를 벌고 쓰는 기본 구조입니
  ]) + UL([
    '유저가 상점에서 <b>사는 가격은 고정</b>입니다.',
    '유저가 <b>파는 가격</b>은 서버 전체 판매량에 따라 변하고, 최종 정산 때 판매 수수료가 빠집니다.',
-   '기본 가격표는 90품목입니다. 예를 들어 유리는 5G에 사고, 다이아는 120G에 사서 80G에 팝니다(기본표 기준).'
+   '품목과 현재 가격은 상점에서 확인할 수 있습니다. 수량 칸에 숫자를 입력하고 Enter를 누릅니다.',
+   '0.9.6 이상에서는 <b>판매</b> 탭에서 보유 품목을 찾고 <b>1묶음 판매</b> 또는 <b>전량 판매</b>를 고를 수 있습니다.'
  ])],
  ['골드 버는 방법', UL([
    '등록된 사냥터의 지정 몹 사냥. '+L('hunting-grounds','사냥터')+' 참고.',
@@ -534,25 +557,27 @@ page('trade','거래','다른 유저와 직접 주고받는 방법입니다.',[
 ]);
 
 page('stand','진열대','주인이 접속하지 않아도 물건을 파는 무인 판매 상자입니다.',[
- ['진열대 열기', OL([
+ ['상품 등록하기', OL([
    '상자나 통을 설치합니다. 큰 상자도 됩니다.',
-   '팔 아이템을 손에 듭니다. 그 아이템과 같은 것만 팝니다.',
+   '기본으로 팔 아이템을 손에 듭니다.',
    '상자를 바라보고 '+C('/진열대 등록 &lt;가격&gt; [묶음수량]')+'을 입력합니다.',
-   '상자에 팔 물건을 채워 둡니다.'
+   '다른 상품도 팔려면 손에 들고 '+C('/진열대 품목추가 &lt;가격&gt; [수량]')+'를 입력합니다. 기본 상품을 포함해 9종까지 등록할 수 있습니다.',
+   '등록한 상품의 재고를 상자에 채웁니다.'
  ]) + '<p>예: 철 주괴 16개를 120G에 팔려면 철 주괴를 들고 '+C('/진열대 등록 120 16')+'. 묶음수량을 빼면 지금 손에 든 개수가 1묶음이 됩니다. 묶음수량은 1~64입니다.</p>'],
  ['명령어', T(['명령어','설명'],[
    [C('/진열대'),'진열대 안내를 봅니다'],
    [C('/진열대 등록 &lt;가격&gt; [묶음수량]'),'바라본 상자에서 손에 든 아이템을 팝니다'],
+   [C('/진열대 품목추가 &lt;가격&gt; [수량]'),'바라본 내 진열대에 상품을 추가합니다. 수량을 생략하면 1개가 한 묶음입니다'],
+   [C('/진열대 품목삭제 &lt;번호&gt;'),'추가 등록한 상품 번호(2~9)를 판매 목록에서 뺍니다'],
    [C('/진열대 해제'),'바라본 진열대를 닫습니다. 일반 상자로 돌아갑니다'],
    [C('/진열대 목록'),'내 진열대 위치와 가격을 봅니다']
  ])],
- ['손님이 사는 법', UL([
-   '진열대를 우클릭하면 상자가 열리지 않고 채팅에 상품 정보가 뜹니다.',
-   '<b>[1묶음 구매]</b>를 누르면 삽니다. 남은 묶음이 5개 이상이면 <b>[5묶음]</b> 버튼도 나옵니다.',
+ ['손님이 사는 법', TIP(R097) + OL([
+   '진열대를 우클릭해 상품을 고릅니다. 가격, 한 묶음에 들어 있는 개수, 남은 묶음 수가 보입니다.',
+   '살 묶음 수를 입력하고 <b>Enter</b>를 누릅니다. <b>구매</b>를 누르면 지갑에서 결제됩니다.',
    '돈은 지갑에서 빠져 바로 주인 지갑으로 갑니다. 주인이 접속하지 않아도 됩니다.',
-   '진열대 가까이(약 8블록 안)에서만 살 수 있습니다.',
-   '재고가 없으면 <b>품절</b>로 표시됩니다.'
- ])],
+   '진열대 가까이(약 8블록 안)에서만 살 수 있습니다. 가격이나 재고가 바뀌면 목록을 다시 확인하세요.'
+ ]) + '<p>이전 서버 버전에서는 우클릭 뒤 채팅에 표시되는 구매 버튼을 사용합니다.</p>'],
  ['보호', UL([
    '주인 외에는 열기·부수기가 막힙니다.',
    '남의 진열대 위·아래·옆에는 호퍼를 놓을 수 없습니다.',
@@ -567,10 +592,11 @@ page('bounty','의뢰','필요한 물건을 다른 유저에게 부탁하고 보
    '받고 싶은 아이템을 손에 듭니다.',
    C('/의뢰 등록 &lt;수량&gt; &lt;보상&gt; [메모]')+'를 입력합니다.',
    '보상 골드는 등록할 때 지갑에서 미리 맡깁니다.'
- ]) + '<p>예: 참나무 원목을 들고 '+C('/의뢰 등록 128 300 집 지을 나무')+'. 의뢰가 올라가면 전체에 알림이 갑니다.</p>'],
+ ]) + '<p>예: 참나무 원목을 들고 '+C('/의뢰 등록 128 300 집 지을 나무')+'. 아이템을 갖고 있지 않을 때는 '+C('/의뢰 품목 1 100 minecraft:milk_bucket')+'처럼 아이템 ID로 등록할 수 있습니다. 의뢰가 올라가면 전체에 알림이 갑니다.</p>'],
  ['명령어', T(['명령어','설명'],[
    [C('/의뢰'),'게시판을 엽니다. 각 의뢰 옆에 [납품] 또는 [취소] 버튼이 있습니다'],
    [C('/의뢰 등록 &lt;수량&gt; &lt;보상&gt; [메모]'),'손에 든 아이템을 구합니다'],
+   [C('/의뢰 품목 &lt;수량&gt; &lt;보상&gt; &lt;아이템 ID&gt;'),'아이템 ID로 의뢰를 올립니다'],
    [C('/의뢰 납품 &lt;번호&gt;'),'가방의 물건을 내고 보상을 받습니다'],
    [C('/의뢰 수령'),'납품받은 물건을 꺼냅니다'],
    [C('/의뢰 취소 &lt;번호&gt;'),'내 의뢰를 내리고 맡긴 보상을 돌려받습니다'],
@@ -591,7 +617,7 @@ page('bounty','의뢰','필요한 물건을 다른 유저에게 부탁하고 보
 ]);
 
 /* ===== 성장 ===== */
-page('growth-xp','경험치와 /성장','전투·생활 경험치를 모아 체력·공격·방어를 사는 개인 성장입니다.',[
+page('growth-xp','경험치와 /성장','전투·생활 경험치로 체력·공격·방어와 추가 능력치를 올리는 방법입니다.',[
  ['경험치 두 가지', T(['경험치','얻는 방법'],[
    ['전투 경험치','사냥. 같은 파티에서 전투에 실제로 기여한 사람끼리 나눕니다'],
    ['생활 경험치','농사 수확, 화로 제련 같은 생활 활동']
@@ -615,6 +641,19 @@ page('growth-xp','경험치와 /성장','전투·생활 경험치를 모아 체�
    ['공격 (세부)','근접·총기·마법 계열별 공격력 %. 공통 공격을 한 번 산 뒤에 열립니다'],
    ['방어','방어 수치 두 가지']
  ],'wrap1') + TIP('단계마다 비용이 오릅니다. 최대 단계에 닿으면 버튼이 사라지고 "최대"로 표시됩니다.')],
+ ['추가 능력치', TIP(R097) + '<p><b>K → 추가 능력치</b> 또는 '+C('/추가능력치')+'를 엽니다. 강화 전에 해당 단계의 비용과 보유 XP를 확인할 수 있습니다.</p>' + T(['능력치','사용 XP','최대 단계에서 효과'],[
+   ['채굴 속도','생활','Lv.20 · 파괴 속도 2배'],
+   ['벌목·절단 속도','생활','Lv.20 · 파괴 속도 2배'],
+   ['삽 굴착 속도','생활','Lv.10 · 파괴 속도 2배'],
+   ['지상 이동속도','생활','Lv.5 · +20%'],
+   ['수영 속도','생활','Lv.5 · +20%'],
+   ['점프 높이','생활','Lv.4 · 3블록 턱'],
+   ['아이템 회수 반경','생활','Lv.6 · 추가 반경 3블록'],
+   ['낙하 피해 감소','전투','Lv.10 · 30% 감소'],
+   ['낚시 입질 속도','생활','Lv.5 · +25%'],
+   ['피격 시 밀려나는 거리 감소','전투','Lv.5 · 25% 감소'],
+   ['화염 피해 감소','전투','Lv.5 · 15% 감소']
+ ],'wrap1') + '<p>아이템 추가 회수는 강화 화면에서 켜고 끌 수 있습니다. 기술 페이지 및 Improvable Skills의 포인트는 종료되며, 추가 능력치는 새로 강화합니다.</p>'],
  ['숙련', '<p>머스킷 숙련은 쏜 총 한 자루마다 따로 쌓입니다. 무기 숙련은 무기 아이템에 붙어 있으니 자주 쓰는 무기를 꾸준히 쓰는 편이 좋습니다.</p>']
 ]);
 
@@ -634,7 +673,26 @@ page('stages','분야 단계·진영','기계와 마법 분야의 단계, 그리
    '진영을 고르기 전에 받은 합격은 그대로 남습니다.',
    C('/진영')+'으로 보거나 고르고, '+C('/진영점수')+'로 진영 경쟁 점수를 봅니다.'
  ]) + W('진영을 바꾸는 규칙은 아직 공지되지 않았습니다. 고르기 전에 운영진 공지를 확인하세요. '+CHECK)],
- ['단계는 어떻게 오르나', '<p>단계는 승급 시험으로 올라갑니다. 기계와 마법 모두 같습니다. '+L('exam','승급 시험')+' 참고.</p>']
+ ['단계는 어떻게 오르나', '<p>'+L('tech-path','기술진행')+'에서 실습을 이어 가고, 실제 단계는 '+L('exam','승급 시험')+'으로 올립니다.</p>']
+]);
+
+page('tech-path','기술진행','기계·마법의 다음 실습과 승급 준비를 확인하는 연계 안내입니다.',[
+ ['시작하기', TIP(R097) + OL([
+   C('/기술진행')+'을 열고 화면 상단의 기계·마법 자격을 확인합니다.',
+   '기계, 마법 시전, 마법 공방 중 하나를 고릅니다. 다시 열면 현재 자격과 저장된 진도에 맞는 과제가 나옵니다.',
+   '과제의 <b>할 일</b>과 <b>완료 조건</b>을 따라 진행합니다. <b>진행 확인</b>에서 현재 기록을 볼 수 있습니다.'
+ ])],
+ ['기계·마법 실습', T(['경로','첫 실습','진행 방식'],[
+   ['기계','청동 부품, 저압 증기 보일러와 화로','가동 중인 설비를 열고 재료를 투입합니다. 반복 가공은 매 회차 설비를 다시 열고 새 재료를 투입합니다.'],
+   ['마법 · 시전','아르스 기초 주문 또는 마법 미사일 I','완료 조건에 맞는 표적에 주문을 사용합니다.'],
+   ['마법 · 공방','정화의 데이지, 생명의 나무와 돌','서버가 자원 변환, 마나 공급, 제단 가공 등 실습 결과를 기록합니다.']
+ ],'wrap1') + '<p>저압·고압 증기는 모두 기초 과정입니다. 마법은 시전과 공방 중 한 경로를 이어 갈 수 있습니다.</p>'],
+ ['현장 검수 및 시험', UL([
+   '실습의 서버 기록을 채우면 일부 카드에 <b>검수 요청</b>이 뜹니다. 운영진이 설비나 표적 배치 등 남은 조건을 현장에서 확인합니다.',
+   '승급 준비를 마치면 '+C('/시험')+'에서 해당 분야의 정식 시험을 확인합니다. 시험이 아직 등록되지 않았으면 운영진에게 신청하세요.',
+   '실제 승급을 적용하면 다음 과정이 열립니다. LuV 마지막에는 이어 할 목표를 저장할 수 있습니다.'
+ ])],
+ ['다른 퀘스트', '<p>'+C('/체험퀘스트')+'는 상점, 이동, 성장 등 서버 기능을 연습하는 23장입니다. '+C('/퀘스트')+'에서 일간·주간 의뢰도 받을 수 있습니다.</p>']
 ]);
 
 page('exam','승급 시험','분야 단계를 올리는 시험입니다.',[
@@ -648,7 +706,7 @@ page('exam','승급 시험','분야 단계를 올리는 시험입니다.',[
  ['명령어', T(['명령어','설명'],[
    [C('/시험'),'승급 시험. 제출하거나 포기합니다']
  ])],
- ['지금 준비된 시험', '<p>운영 설정에는 LV 강철 시험 1건이 등록되어 있습니다. 다른 단계 시험은 순서대로 준비합니다. '+CHECK+'</p>']
+ ['등록 여부 확인', '<p>'+C('/시험')+'에서 서버에 등록된 시험을 확인합니다. '+L('tech-path','기술진행')+'의 승급 카드에도 등록 여부가 표시됩니다. 등록과 일정은 운영진 안내를 따릅니다.</p>']
 ]);
 
 /* ===== 이동 ===== */
@@ -669,6 +727,7 @@ page('horse','역마','역마참에서 말을 빌려 타고 다니는 방법입�
 ]);
 
 page('teleport','텔레포트','등록된 텔레포트 스테이션 사이를 오가는 방법입니다.',[
+ ['시작의 마을 귀환 주문서', TIP(R097) + '<p>'+C('/귀환주문서')+'로 본인 주문서를 받고 우클릭하면 시작의 마을로 귀환합니다. 여러 번 사용할 수 있습니다. 예전 주문서를 이미 소비한 분도 같은 명령으로 한 번 다시 받을 수 있습니다.</p><p>시험·전투 중이거나 탑승 중에는 사용할 수 없습니다.</p>'],
  ['요금', '<p>베타 기간에는 등록된 텔레포트 스테이션 사이 이동이 <b>무료</b>입니다.</p>'],
  ['쓰는 법', UL([
    '스테이션의 텔레포트 NPC나 매표 NPC를 이용합니다.',
@@ -693,7 +752,7 @@ page('harbor','선착장','선착장에서 보트를 빌리고 정박하는 방�
 ]);
 
 /* ===== 명령어 목록 ===== */
-page('user-commands','명령어 목록','일반 유저가 쓰는 명령과 하위 명령, 설명입니다.',[["찾기", "<p>일반 유저용 안내 명령 40개입니다. 게임에서 <code>/help</code>로 이용 가능한 명령을 확인할 수 있습니다. 각 명령 뒤에 <code>도움말</code>을 붙이면 자세한 설명이 나오는 명령도 있습니다.</p><p><input id=\"cmdq\" type=\"search\" placeholder=\"명령 찾기 (예: 진열대, 성장, 귓)\" style=\"width:100%;max-width:420px;padding:6px 10px\"></p>"], ["M&M (MAM·MMCore) (37개)", "<div class=\"tw\"><table class=\"cmdbook\"><thead><tr><th>명령</th><th>하위 명령</th><th>설명</th></tr></thead><tbody><tr data-k=\"claim 보호 구역 정보를 본다 \" data-p=\"유저\"><td><code>/claim</code></td><td></td><td>보호 구역 정보를 본다</td></tr><tr data-k=\"거래 다른 플레이어와 거래한다. 신청·수락·기록 [도움말] [기록창] [&lt;player&gt;] [수락] [&lt;name&gt;] [거절] [&lt;name&gt;] [취소] &lt;player&gt; [목록] [수신] [금액] &lt;amount&gt; [수령] [기록] [발급신청] &lt;id&gt;\" data-p=\"유저\"><td><code>/거래</code></td><td><details><summary>하위 12개</summary><ul><li><code>/거래 [도움말]</code></li><li><code>/거래 [기록창]</code></li><li><code>/거래 [&lt;player&gt;]</code></li><li><code>/거래 [수락] [&lt;name&gt;]</code></li><li><code>/거래 [거절] [&lt;name&gt;]</code></li><li><code>/거래 [취소] &lt;player&gt;</code></li><li><code>/거래 [목록]</code></li><li><code>/거래 [수신]</code></li><li><code>/거래 [금액] &lt;amount&gt;</code></li><li><code>/거래 [수령]</code></li><li><code>/거래 [기록]</code></li><li><code>/거래 [발급신청] &lt;id&gt;</code></li></ul></details></td><td>다른 플레이어와 거래한다. 신청·수락·기록</td></tr><tr data-k=\"귓 귓속말을 보냅니다 (= /msg) \" data-p=\"유저\"><td><code>/귓</code></td><td></td><td>귓속말을 보냅니다 (= /msg)</td></tr><tr data-k=\"귓속말 귓속말을 보냅니다 (= /msg) \" data-p=\"유저\"><td><code>/귓속말</code></td><td></td><td>귓속말을 보냅니다 (= /msg)</td></tr><tr data-k=\"답장  \" data-p=\"유저\"><td><code>/답장</code></td><td></td><td></td></tr><tr data-k=\"던전 예약 던전. 수락·투표·재입장·퇴장 [수락] &lt;id&gt; [투표] &lt;candidate&gt; [후보동의] [찬성] [취소찬성] [취소반대] [반대] [재입장] [퇴장]\" data-p=\"유저\"><td><code>/던전</code></td><td><details><summary>하위 9개</summary><ul><li><code>/던전 [수락] &lt;id&gt;</code></li><li><code>/던전 [투표] &lt;candidate&gt;</code></li><li><code>/던전 [후보동의]</code></li><li><code>/던전 [찬성]</code></li><li><code>/던전 [취소찬성]</code></li><li><code>/던전 [취소반대]</code></li><li><code>/던전 [반대]</code></li><li><code>/던전 [재입장]</code></li><li><code>/던전 [퇴장]</code></li></ul></details></td><td>예약 던전. 수락·투표·재입장·퇴장</td></tr><tr data-k=\"도움말 도움말. /help &lt;쪽&gt;, /help &lt;명령어&gt; (= /help) \" data-p=\"유저\"><td><code>/도움말</code></td><td></td><td>도움말. /help &lt;쪽&gt;, /help &lt;명령어&gt; (= /help)</td></tr><tr data-k=\"돈 지갑 잔액을 본다. 운영자는 지급·차감·통계 \" data-p=\"유저\"><td><code>/돈</code></td><td></td><td>지갑 잔액을 본다. 운영자는 지급·차감·통계</td></tr><tr data-k=\"메뉴 메인 메뉴를 연다(shift+f와 같다) \" data-p=\"유저\"><td><code>/메뉴</code></td><td></td><td>메인 메뉴를 연다(Shift+F와 같다)</td></tr><tr data-k=\"법전 서버 규칙 책을 받는다 \" data-p=\"유저\"><td><code>/법전</code></td><td></td><td>서버 규칙 책을 받는다</td></tr><tr data-k=\"상점 공식 상점을 연다 \" data-p=\"유저\"><td><code>/상점</code></td><td></td><td>공식 상점을 연다</td></tr><tr data-k=\"선착장 선착장 보트 대여·등록 안내 [구매] -&gt; buy [화물] -&gt; cargo [정박] -&gt; anchor [정박해제] -&gt; unanchor\" data-p=\"유저\"><td><code>/선착장</code></td><td><details><summary>하위 4개</summary><ul><li><code>/선착장 [구매] -&gt; buy</code></li><li><code>/선착장 [화물] -&gt; cargo</code></li><li><code>/선착장 [정박] -&gt; anchor</code></li><li><code>/선착장 [정박해제] -&gt; unanchor</code></li></ul></details></td><td>선착장 보트 대여·등록 안내</td></tr><tr data-k=\"성장 개인 성장(체력·공격·방어) 상태·비용·구매 [상태] [비용] [교환] (전투|생활) [구매] (체력|공격|방어) [환급] (체력|공격|방어)\" data-p=\"유저\"><td><code>/성장</code></td><td><details><summary>하위 5개</summary><ul><li><code>/성장 [상태]</code></li><li><code>/성장 [비용]</code></li><li><code>/성장 [교환] (전투|생활)</code></li><li><code>/성장 [구매] (체력|공격|방어)</code></li><li><code>/성장 [환급] (체력|공격|방어)</code></li></ul></details></td><td>개인 성장(체력·공격·방어) 상태·비용·구매</td></tr><tr data-k=\"성장비용 성장 단계별 비용표 \" data-p=\"유저\"><td><code>/성장비용</code></td><td></td><td>성장 단계별 비용표</td></tr><tr data-k=\"수표 수표를 발행한다 [&lt;amount&gt;]\" data-p=\"유저\"><td><code>/수표</code></td><td><ul><li><code>/수표 [&lt;amount&gt;]</code></li></ul></td><td>수표를 발행한다</td></tr><tr data-k=\"시세 물건의 공식 시세를 본다 [&lt;item&gt;]\" data-p=\"유저\"><td><code>/시세</code></td><td><ul><li><code>/시세 [&lt;item&gt;]</code></li></ul></td><td>물건의 공식 시세를 본다</td></tr><tr data-k=\"시험 승급 시험. 제출하거나 포기한다 [제출] [포기]\" data-p=\"유저\"><td><code>/시험</code></td><td><ul><li><code>/시험 [제출]</code></li><li><code>/시험 [포기]</code></li></ul></td><td>승급 시험. 제출하거나 포기한다</td></tr><tr data-k=\"신규보호 신규 보호 상태를 본다. &#x27;해제&#x27;로 직접 끈다 [해제]\" data-p=\"유저\"><td><code>/신규보호</code></td><td><ul><li><code>/신규보호 [해제]</code></li></ul></td><td>신규 보호 상태를 본다. &#x27;해제&#x27;로 직접 끈다</td></tr><tr data-k=\"안내 첫 접속 안내 화면을 다시 연다 \" data-p=\"유저\"><td><code>/안내</code></td><td></td><td>첫 접속 안내 화면을 다시 연다</td></tr><tr data-k=\"역마 역마참 말을 빌리거나 반납한다. 목록으로 역마참을 본다 [대여] [반납] [분실] [납부] [목록]\" data-p=\"유저\"><td><code>/역마</code></td><td><details><summary>하위 5개</summary><ul><li><code>/역마 [대여]</code></li><li><code>/역마 [반납]</code></li><li><code>/역마 [분실]</code></li><li><code>/역마 [납부]</code></li><li><code>/역마 [목록]</code></li></ul></details></td><td>역마참 말을 빌리거나 반납한다. 목록으로 역마참을 본다</td></tr><tr data-k=\"의뢰 유저 의뢰 게시판(등록·납품·수령·취소) [목록] [도움말] [등록] &lt;수량&gt; &lt;보상&gt; [&lt;메모&gt;] [납품] &lt;번호&gt; [취소] &lt;번호&gt; [수령]\" data-p=\"유저\"><td><code>/의뢰</code></td><td><details><summary>하위 6개</summary><ul><li><code>/의뢰 [목록]</code></li><li><code>/의뢰 [도움말]</code></li><li><code>/의뢰 [등록] &lt;수량&gt; &lt;보상&gt; [&lt;메모&gt;]</code></li><li><code>/의뢰 [납품] &lt;번호&gt;</code></li><li><code>/의뢰 [취소] &lt;번호&gt;</code></li><li><code>/의뢰 [수령]</code></li></ul></details></td><td>유저 의뢰 게시판(등록·납품·수령·취소)</td></tr><tr data-k=\"전체 이 한 줄을 모든 접속자에게 보냅니다 &lt;내용&gt;\" data-p=\"유저\"><td><code>/전체</code></td><td><ul><li><code>/전체 &lt;내용&gt;</code></li></ul></td><td>이 한 줄을 모든 접속자에게 보냅니다</td></tr><tr data-k=\"전투 전투 상태를 확인한다 \" data-p=\"유저\"><td><code>/전투</code></td><td></td><td>전투 상태를 확인한다</td></tr><tr data-k=\"정기계약 정기 계약을 제안·수락·납부·해지한다 목록 보기 &lt;id&gt; 제안 &lt;target&gt; &lt;role&gt; &lt;amount&gt; &lt;period&gt; &lt;count&gt; &lt;facility&gt; &lt;title&gt; 조건 &lt;id&gt; &lt;kind&gt; &lt;gold&gt; 수락 &lt;id&gt; 자동납부 &lt;id&gt; &lt;on&gt; 보증 &lt;id&gt; 납부 &lt;id&gt; &lt;gold&gt; 해지 &lt;id&gt; 위약해지 &lt;id&gt;\" data-p=\"유저\"><td><code>/정기계약</code></td><td><details><summary>하위 10개</summary><ul><li><code>/정기계약 목록</code></li><li><code>/정기계약 보기 &lt;id&gt;</code></li><li><code>/정기계약 제안 &lt;target&gt; &lt;role&gt; &lt;amount&gt; &lt;period&gt; &lt;count&gt; &lt;facility&gt; &lt;title&gt;</code></li><li><code>/정기계약 조건 &lt;id&gt; &lt;kind&gt; &lt;gold&gt;</code></li><li><code>/정기계약 수락 &lt;id&gt;</code></li><li><code>/정기계약 자동납부 &lt;id&gt; &lt;on&gt;</code></li><li><code>/정기계약 보증 &lt;id&gt;</code></li><li><code>/정기계약 납부 &lt;id&gt; &lt;gold&gt;</code></li><li><code>/정기계약 해지 &lt;id&gt;</code></li><li><code>/정기계약 위약해지 &lt;id&gt;</code></li></ul></details></td><td>정기 계약을 제안·수락·납부·해지한다</td></tr><tr data-k=\"제재사례 공개된 제재 사례를 본다 \" data-p=\"유저\"><td><code>/제재사례</code></td><td></td><td>공개된 제재 사례를 본다</td></tr><tr data-k=\"지역 이 한 줄을 주변 200블록 안에만 보냅니다 &lt;내용&gt;\" data-p=\"유저\"><td><code>/지역</code></td><td><ul><li><code>/지역 &lt;내용&gt;</code></li></ul></td><td>이 한 줄을 주변 200블록 안에만 보냅니다</td></tr><tr data-k=\"지원금 신규 지원금 잔액을 본다 \" data-p=\"유저\"><td><code>/지원금</code></td><td></td><td>신규 지원금 잔액을 본다</td></tr><tr data-k=\"진열대 주인이 없어도 파는 상자(등록·해제·목록) [등록] &lt;가격&gt; [&lt;묶음수량&gt;] [해제] [목록] [구매] &lt;위치&gt; [&lt;묶음&gt;]\" data-p=\"유저\"><td><code>/진열대</code></td><td><details><summary>하위 4개</summary><ul><li><code>/진열대 [등록] &lt;가격&gt; [&lt;묶음수량&gt;]</code></li><li><code>/진열대 [해제]</code></li><li><code>/진열대 [목록]</code></li><li><code>/진열대 [구매] &lt;위치&gt; [&lt;묶음&gt;]</code></li></ul></details></td><td>주인이 없어도 파는 상자(등록·해제·목록)</td></tr><tr data-k=\"진영 진영(기계·마법)을 보거나 고른다 [선택] (기계|마법)\" data-p=\"유저\"><td><code>/진영</code></td><td><ul><li><code>/진영 [선택] (기계|마법)</code></li></ul></td><td>진영(기계·마법)을 보거나 고른다</td></tr><tr data-k=\"진영점수 진영 경쟁 점수를 본다 \" data-p=\"유저\"><td><code>/진영점수</code></td><td></td><td>진영 경쟁 점수를 본다</td></tr><tr data-k=\"채팅 채팅을 전체/지역 중 어디로 보낼지 바꿉니다 [전체] [지역]\" data-p=\"유저\"><td><code>/채팅</code></td><td><ul><li><code>/채팅 [전체]</code></li><li><code>/채팅 [지역]</code></li></ul></td><td>채팅을 전체/지역 중 어디로 보낼지 바꿉니다</td></tr><tr data-k=\"퀘스트 일간·주간 퀘스트 창을 연다 \" data-p=\"유저\"><td><code>/퀘스트</code></td><td></td><td>일간·주간 퀘스트 창을 연다</td></tr><tr data-k=\"팀 [ftb teams] 팀(파티) 만들기·초대·설정 (= /ftbteams) \" data-p=\"유저\"><td><code>/팀</code></td><td></td><td>[FTB Teams] 팀(파티) 만들기·초대·설정 (= /ftbteams)</td></tr><tr data-k=\"팀금고 팀 공동자금을 본다. 입금, 출금(대표만) [입금] &lt;gold&gt; [출금] &lt;gold&gt;\" data-p=\"유저\"><td><code>/팀금고</code></td><td><ul><li><code>/팀금고 [입금] &lt;gold&gt;</code></li><li><code>/팀금고 [출금] &lt;gold&gt;</code></li></ul></td><td>팀 공동자금을 본다. 입금, 출금(대표만)</td></tr><tr data-k=\"팀채팅 팀원에게만 말합니다 (= /teammsg) \" data-p=\"유저\"><td><code>/팀채팅</code></td><td></td><td>팀원에게만 말합니다 (= /teammsg)</td></tr><tr data-k=\"판매 손에 든 물건을 공식 상점에 판다. &#x27;하나&#x27;를 붙이면 1개만 [하나]\" data-p=\"유저\"><td><code>/판매</code></td><td><ul><li><code>/판매 [하나]</code></li></ul></td><td>손에 든 물건을 공식 상점에 판다. &#x27;하나&#x27;를 붙이면 1개만</td></tr><tr data-k=\"행동 행동 문구를 보냅니다 (= /me) \" data-p=\"유저\"><td><code>/행동</code></td><td></td><td>행동 문구를 보냅니다 (= /me)</td></tr></tbody></table></div>"], ["바닐라 (2개)", "<div class=\"tw\"><table class=\"cmdbook\"><thead><tr><th>명령</th><th>하위 명령</th><th>설명</th></tr></thead><tbody><tr data-k=\"help 도움말. /help &lt;쪽&gt;, /help &lt;명령어&gt; [&lt;command&gt;]\" data-p=\"유저\"><td><code>/help</code></td><td><ul><li><code>/help [&lt;command&gt;]</code></li></ul></td><td>도움말. /help &lt;쪽&gt;, /help &lt;명령어&gt;</td></tr><tr data-k=\"list 접속자 목록을 봅니다 [uuids]\" data-p=\"유저\"><td><code>/list</code></td><td><ul><li><code>/list [uuids]</code></li></ul></td><td>접속자 목록을 봅니다</td></tr></tbody></table></div>"], ["WorldEdit (1개)", "<div class=\"tw\"><table class=\"cmdbook\"><thead><tr><th>명령</th><th>하위 명령</th><th>설명</th></tr></thead><tbody><tr data-k=\"unstuck [worldedit] 블록에 끼었을 때 빠져나옵니다 [&lt;args&gt;]\" data-p=\"유저\"><td><code>/unstuck</code></td><td><ul><li><code>/unstuck [&lt;args&gt;]</code></li></ul></td><td>[WorldEdit] 블록에 끼었을 때 빠져나옵니다</td></tr></tbody></table></div>"]]);
+page('user-commands','명령어 목록','일반 유저가 쓰는 명령과 하위 명령, 설명입니다.',[["찾기", "<p>일반 유저용 명령 안내입니다. 게임에서 <code>/help</code>로 이용 가능한 명령을 확인할 수 있습니다. 각 명령 뒤에 <code>도움말</code>을 붙이면 자세한 설명이 나오는 명령도 있습니다.</p><p><input id=\"cmdq\" type=\"search\" placeholder=\"명령 찾기 (예: 진열대, 성장, 귓)\" style=\"width:100%;max-width:420px;padding:6px 10px\"></p>"], ["M&M (MAM·MMCore) (37개)", "<div class=\"tw\"><table class=\"cmdbook\"><thead><tr><th>명령</th><th>하위 명령</th><th>설명</th></tr></thead><tbody><tr data-k=\"claim 보호 구역 정보를 본다 \" data-p=\"유저\"><td><code>/claim</code></td><td></td><td>보호 구역 정보를 본다</td></tr><tr data-k=\"거래 다른 플레이어와 거래한다. 신청·수락·기록 [도움말] [기록창] [&lt;player&gt;] [수락] [&lt;name&gt;] [거절] [&lt;name&gt;] [취소] &lt;player&gt; [목록] [수신] [금액] &lt;amount&gt; [수령] [기록] [발급신청] &lt;id&gt;\" data-p=\"유저\"><td><code>/거래</code></td><td><details><summary>하위 12개</summary><ul><li><code>/거래 [도움말]</code></li><li><code>/거래 [기록창]</code></li><li><code>/거래 [&lt;player&gt;]</code></li><li><code>/거래 [수락] [&lt;name&gt;]</code></li><li><code>/거래 [거절] [&lt;name&gt;]</code></li><li><code>/거래 [취소] &lt;player&gt;</code></li><li><code>/거래 [목록]</code></li><li><code>/거래 [수신]</code></li><li><code>/거래 [금액] &lt;amount&gt;</code></li><li><code>/거래 [수령]</code></li><li><code>/거래 [기록]</code></li><li><code>/거래 [발급신청] &lt;id&gt;</code></li></ul></details></td><td>다른 플레이어와 거래한다. 신청·수락·기록</td></tr><tr data-k=\"귓 귓속말을 보냅니다 (= /msg) \" data-p=\"유저\"><td><code>/귓</code></td><td></td><td>귓속말을 보냅니다 (= /msg)</td></tr><tr data-k=\"귓속말 귓속말을 보냅니다 (= /msg) \" data-p=\"유저\"><td><code>/귓속말</code></td><td></td><td>귓속말을 보냅니다 (= /msg)</td></tr><tr data-k=\"답장  \" data-p=\"유저\"><td><code>/답장</code></td><td></td><td></td></tr><tr data-k=\"던전 예약 던전. 수락·투표·재입장·퇴장 [수락] &lt;id&gt; [투표] &lt;candidate&gt; [후보동의] [찬성] [취소찬성] [취소반대] [반대] [재입장] [퇴장]\" data-p=\"유저\"><td><code>/던전</code></td><td><details><summary>하위 9개</summary><ul><li><code>/던전 [수락] &lt;id&gt;</code></li><li><code>/던전 [투표] &lt;candidate&gt;</code></li><li><code>/던전 [후보동의]</code></li><li><code>/던전 [찬성]</code></li><li><code>/던전 [취소찬성]</code></li><li><code>/던전 [취소반대]</code></li><li><code>/던전 [반대]</code></li><li><code>/던전 [재입장]</code></li><li><code>/던전 [퇴장]</code></li></ul></details></td><td>예약 던전. 수락·투표·재입장·퇴장</td></tr><tr data-k=\"도움말 도움말. /help &lt;쪽&gt;, /help &lt;명령어&gt; (= /help) \" data-p=\"유저\"><td><code>/도움말</code></td><td></td><td>도움말. /help &lt;쪽&gt;, /help &lt;명령어&gt; (= /help)</td></tr><tr data-k=\"돈 지갑 잔액을 본다. 운영자는 지급·차감·통계 \" data-p=\"유저\"><td><code>/돈</code></td><td></td><td>지갑 잔액을 본다. 운영자는 지급·차감·통계</td></tr><tr data-k=\"메뉴 메인 메뉴를 연다(shift+f와 같다) \" data-p=\"유저\"><td><code>/메뉴</code></td><td></td><td>메인 메뉴를 연다(Shift+F와 같다)</td></tr><tr data-k=\"법전 서버 규칙 책을 받는다 \" data-p=\"유저\"><td><code>/법전</code></td><td></td><td>서버 규칙 책을 받는다</td></tr><tr data-k=\"상점 공식 상점을 연다 \" data-p=\"유저\"><td><code>/상점</code></td><td></td><td>공식 상점을 연다</td></tr><tr data-k=\"선착장 선착장 보트 대여·등록 안내 [구매] -&gt; buy [화물] -&gt; cargo [정박] -&gt; anchor [정박해제] -&gt; unanchor\" data-p=\"유저\"><td><code>/선착장</code></td><td><details><summary>하위 4개</summary><ul><li><code>/선착장 [구매] -&gt; buy</code></li><li><code>/선착장 [화물] -&gt; cargo</code></li><li><code>/선착장 [정박] -&gt; anchor</code></li><li><code>/선착장 [정박해제] -&gt; unanchor</code></li></ul></details></td><td>선착장 보트 대여·등록 안내</td></tr><tr data-k=\"성장 개인 성장(체력·공격·방어) 상태·비용·구매 [상태] [비용] [교환] (전투|생활) [구매] (체력|공격|방어) [환급] (체력|공격|방어)\" data-p=\"유저\"><td><code>/성장</code></td><td><details><summary>하위 5개</summary><ul><li><code>/성장 [상태]</code></li><li><code>/성장 [비용]</code></li><li><code>/성장 [교환] (전투|생활)</code></li><li><code>/성장 [구매] (체력|공격|방어)</code></li><li><code>/성장 [환급] (체력|공격|방어)</code></li></ul></details></td><td>개인 성장(체력·공격·방어) 상태·비용·구매</td></tr><tr data-k=\"성장비용 성장 단계별 비용표 \" data-p=\"유저\"><td><code>/성장비용</code></td><td></td><td>성장 단계별 비용표</td></tr><tr data-k=\"수표 수표를 발행한다 [&lt;amount&gt;]\" data-p=\"유저\"><td><code>/수표</code></td><td><ul><li><code>/수표 [&lt;amount&gt;]</code></li></ul></td><td>수표를 발행한다</td></tr><tr data-k=\"시세 물건의 공식 시세를 본다 [&lt;item&gt;]\" data-p=\"유저\"><td><code>/시세</code></td><td><ul><li><code>/시세 [&lt;item&gt;]</code></li></ul></td><td>물건의 공식 시세를 본다</td></tr><tr data-k=\"시험 승급 시험. 제출하거나 포기한다 [제출] [포기]\" data-p=\"유저\"><td><code>/시험</code></td><td><ul><li><code>/시험 [제출]</code></li><li><code>/시험 [포기]</code></li></ul></td><td>승급 시험. 제출하거나 포기한다</td></tr><tr data-k=\"신규보호 신규 보호 상태를 본다. &#x27;해제&#x27;로 직접 끈다 [해제]\" data-p=\"유저\"><td><code>/신규보호</code></td><td><ul><li><code>/신규보호 [해제]</code></li></ul></td><td>신규 보호 상태를 본다. &#x27;해제&#x27;로 직접 끈다</td></tr><tr data-k=\"안내 첫 접속 안내 화면을 다시 연다 \" data-p=\"유저\"><td><code>/안내</code></td><td></td><td>첫 접속 안내 화면을 다시 연다</td></tr><tr data-k=\"역마 역마참 말을 빌리거나 반납한다. 목록으로 역마참을 본다 [대여] [반납] [분실] [납부] [목록]\" data-p=\"유저\"><td><code>/역마</code></td><td><details><summary>하위 5개</summary><ul><li><code>/역마 [대여]</code></li><li><code>/역마 [반납]</code></li><li><code>/역마 [분실]</code></li><li><code>/역마 [납부]</code></li><li><code>/역마 [목록]</code></li></ul></details></td><td>역마참 말을 빌리거나 반납한다. 목록으로 역마참을 본다</td></tr><tr data-k=\"의뢰 유저 의뢰 게시판(등록·납품·수령·취소) [목록] [도움말] [등록] &lt;수량&gt; &lt;보상&gt; [&lt;메모&gt;] [납품] &lt;번호&gt; [취소] &lt;번호&gt; [수령]\" data-p=\"유저\"><td><code>/의뢰</code></td><td><details><summary>하위 6개</summary><ul><li><code>/의뢰 [목록]</code></li><li><code>/의뢰 [도움말]</code></li><li><code>/의뢰 [등록] &lt;수량&gt; &lt;보상&gt; [&lt;메모&gt;]</code></li><li><code>/의뢰 [납품] &lt;번호&gt;</code></li><li><code>/의뢰 [취소] &lt;번호&gt;</code></li><li><code>/의뢰 [수령]</code></li></ul></details></td><td>유저 의뢰 게시판(등록·납품·수령·취소)</td></tr><tr data-k=\"전체 이 한 줄을 모든 접속자에게 보냅니다 &lt;내용&gt;\" data-p=\"유저\"><td><code>/전체</code></td><td><ul><li><code>/전체 &lt;내용&gt;</code></li></ul></td><td>이 한 줄을 모든 접속자에게 보냅니다</td></tr><tr data-k=\"전투 전투 상태를 확인한다 \" data-p=\"유저\"><td><code>/전투</code></td><td></td><td>전투 상태를 확인한다</td></tr><tr data-k=\"정기계약 정기 계약을 제안·수락·납부·해지한다 목록 보기 &lt;id&gt; 제안 &lt;target&gt; &lt;role&gt; &lt;amount&gt; &lt;period&gt; &lt;count&gt; &lt;facility&gt; &lt;title&gt; 조건 &lt;id&gt; &lt;kind&gt; &lt;gold&gt; 수락 &lt;id&gt; 자동납부 &lt;id&gt; &lt;on&gt; 보증 &lt;id&gt; 납부 &lt;id&gt; &lt;gold&gt; 해지 &lt;id&gt; 위약해지 &lt;id&gt;\" data-p=\"유저\"><td><code>/정기계약</code></td><td><details><summary>하위 10개</summary><ul><li><code>/정기계약 목록</code></li><li><code>/정기계약 보기 &lt;id&gt;</code></li><li><code>/정기계약 제안 &lt;target&gt; &lt;role&gt; &lt;amount&gt; &lt;period&gt; &lt;count&gt; &lt;facility&gt; &lt;title&gt;</code></li><li><code>/정기계약 조건 &lt;id&gt; &lt;kind&gt; &lt;gold&gt;</code></li><li><code>/정기계약 수락 &lt;id&gt;</code></li><li><code>/정기계약 자동납부 &lt;id&gt; &lt;on&gt;</code></li><li><code>/정기계약 보증 &lt;id&gt;</code></li><li><code>/정기계약 납부 &lt;id&gt; &lt;gold&gt;</code></li><li><code>/정기계약 해지 &lt;id&gt;</code></li><li><code>/정기계약 위약해지 &lt;id&gt;</code></li></ul></details></td><td>정기 계약을 제안·수락·납부·해지한다</td></tr><tr data-k=\"제재사례 공개된 제재 사례를 본다 \" data-p=\"유저\"><td><code>/제재사례</code></td><td></td><td>공개된 제재 사례를 본다</td></tr><tr data-k=\"지역 이 한 줄을 주변 200블록 안에만 보냅니다 &lt;내용&gt;\" data-p=\"유저\"><td><code>/지역</code></td><td><ul><li><code>/지역 &lt;내용&gt;</code></li></ul></td><td>이 한 줄을 주변 200블록 안에만 보냅니다</td></tr><tr data-k=\"지원금 신규 지원금 잔액을 본다 \" data-p=\"유저\"><td><code>/지원금</code></td><td></td><td>신규 지원금 잔액을 본다</td></tr><tr data-k=\"진열대 주인이 없어도 파는 상자(등록·해제·목록) [등록] &lt;가격&gt; [&lt;묶음수량&gt;] [해제] [목록] [구매] &lt;위치&gt; [&lt;묶음&gt;]\" data-p=\"유저\"><td><code>/진열대</code></td><td><details><summary>하위 4개</summary><ul><li><code>/진열대 [등록] &lt;가격&gt; [&lt;묶음수량&gt;]</code></li><li><code>/진열대 [해제]</code></li><li><code>/진열대 [목록]</code></li><li><code>/진열대 [구매] &lt;위치&gt; [&lt;묶음&gt;]</code></li></ul></details></td><td>주인이 없어도 파는 상자(등록·해제·목록)</td></tr><tr data-k=\"진영 진영(기계·마법)을 보거나 고른다 [선택] (기계|마법)\" data-p=\"유저\"><td><code>/진영</code></td><td><ul><li><code>/진영 [선택] (기계|마법)</code></li></ul></td><td>진영(기계·마법)을 보거나 고른다</td></tr><tr data-k=\"진영점수 진영 경쟁 점수를 본다 \" data-p=\"유저\"><td><code>/진영점수</code></td><td></td><td>진영 경쟁 점수를 본다</td></tr><tr data-k=\"채팅 채팅을 전체/지역 중 어디로 보낼지 바꿉니다 [전체] [지역]\" data-p=\"유저\"><td><code>/채팅</code></td><td><ul><li><code>/채팅 [전체]</code></li><li><code>/채팅 [지역]</code></li></ul></td><td>채팅을 전체/지역 중 어디로 보낼지 바꿉니다</td></tr><tr data-k=\"퀘스트 일간·주간 퀘스트 창을 연다 \" data-p=\"유저\"><td><code>/퀘스트</code></td><td></td><td>일간·주간 퀘스트 창을 연다</td></tr><tr data-k=\"팀 [ftb teams] 팀(파티) 만들기·초대·설정 (= /ftbteams) \" data-p=\"유저\"><td><code>/팀</code></td><td></td><td>[FTB Teams] 팀(파티) 만들기·초대·설정 (= /ftbteams)</td></tr><tr data-k=\"팀금고 팀 공동자금을 본다. 입금, 출금(대표만) [입금] &lt;gold&gt; [출금] &lt;gold&gt;\" data-p=\"유저\"><td><code>/팀금고</code></td><td><ul><li><code>/팀금고 [입금] &lt;gold&gt;</code></li><li><code>/팀금고 [출금] &lt;gold&gt;</code></li></ul></td><td>팀 공동자금을 본다. 입금, 출금(대표만)</td></tr><tr data-k=\"팀채팅 팀원에게만 말합니다 (= /teammsg) \" data-p=\"유저\"><td><code>/팀채팅</code></td><td></td><td>팀원에게만 말합니다 (= /teammsg)</td></tr><tr data-k=\"판매 손에 든 물건을 공식 상점에 판다. &#x27;하나&#x27;를 붙이면 1개만 [하나]\" data-p=\"유저\"><td><code>/판매</code></td><td><ul><li><code>/판매 [하나]</code></li></ul></td><td>손에 든 물건을 공식 상점에 판다. &#x27;하나&#x27;를 붙이면 1개만</td></tr><tr data-k=\"행동 행동 문구를 보냅니다 (= /me) \" data-p=\"유저\"><td><code>/행동</code></td><td></td><td>행동 문구를 보냅니다 (= /me)</td></tr></tbody></table></div>"], ["바닐라 (2개)", "<div class=\"tw\"><table class=\"cmdbook\"><thead><tr><th>명령</th><th>하위 명령</th><th>설명</th></tr></thead><tbody><tr data-k=\"help 도움말. /help &lt;쪽&gt;, /help &lt;명령어&gt; [&lt;command&gt;]\" data-p=\"유저\"><td><code>/help</code></td><td><ul><li><code>/help [&lt;command&gt;]</code></li></ul></td><td>도움말. /help &lt;쪽&gt;, /help &lt;명령어&gt;</td></tr><tr data-k=\"list 접속자 목록을 봅니다 [uuids]\" data-p=\"유저\"><td><code>/list</code></td><td><ul><li><code>/list [uuids]</code></li></ul></td><td>접속자 목록을 봅니다</td></tr></tbody></table></div>"], ["WorldEdit (1개)", "<div class=\"tw\"><table class=\"cmdbook\"><thead><tr><th>명령</th><th>하위 명령</th><th>설명</th></tr></thead><tbody><tr data-k=\"unstuck [worldedit] 블록에 끼었을 때 빠져나옵니다 [&lt;args&gt;]\" data-p=\"유저\"><td><code>/unstuck</code></td><td><ul><li><code>/unstuck [&lt;args&gt;]</code></li></ul></td><td>[WorldEdit] 블록에 끼었을 때 빠져나옵니다</td></tr></tbody></table></div>"]]);
 document.addEventListener('input',function(e){if(e.target.id!=='cmdq'&&e.target.id!=='cmdperm')return;var q=((document.getElementById('cmdq')||{}).value||'').toLowerCase().trim();var p=(document.getElementById('cmdperm')||{}).value||'';document.querySelectorAll('table.cmdbook tr[data-k]').forEach(function(t){t.hidden=!!((q&&t.dataset.k.indexOf(q)<0)||(p&&t.dataset.p!==p));});});
 
 /* ===== 서버 구조 ===== */
@@ -706,7 +765,7 @@ const SVG_DEPLOY = '<svg viewBox="0 0 360 476" role="img" aria-label="배포 구
 +'<line class="ln" x1="300" y1="96" x2="300" y2="66" marker-end="url(#ah1)"/>'
 +'<rect class="bx2" x="10" y="98" width="236" height="252" rx="10"/>'
 +'<text class="t" x="128" y="121" text-anchor="middle">통합 JAR</text>'
-+'<text class="s" x="128" y="139" text-anchor="middle">mam-modpack-0.9.4 · 모드 83개 내장</text>'
++'<text class="s" x="128" y="139" text-anchor="middle">mam-modpack-0.9.4 · 통합 팩</text>'
 +'<rect class="bx" x="20" y="152" width="216" height="56" rx="8"/>'
 +'<text class="t" x="128" y="175" text-anchor="middle">MMCore</text>'
 +'<text class="s" x="128" y="195" text-anchor="middle">경제 · 상점 · NPC</text>'
@@ -832,7 +891,7 @@ const SVG_CHAT = '<svg viewBox="0 0 360 300" role="img" aria-label="채팅 범�
 
 page('structure','서버 구조 한눈에 보기','서버가 어떻게 짜여 있고, 성장·경제·채팅이 어떤 흐름으로 이어지는지 그림으로 봅니다.',[
  ['배포 구조', '<figure class="fig">'+SVG_DEPLOY+'<figcaption>서버와 클라이언트는 같은 통합 JAR를 씁니다</figcaption></figure>' + UL([
-   '서버는 Forge 47.4.29에서 통합 JAR <b>mam-modpack-0.9.4</b>를 돌립니다. 모드 83개가 이 안에 들어 있습니다.',
+   '서버는 Forge 47.4.29에서 통합 JAR <b>mam-modpack-0.9.4</b>와 운영 애드온을 사용합니다. 런처는 서버가 알리는 버전으로 클라이언트 파일을 맞춥니다.',
    '<b>MMCore</b>는 경제·상점·NPC를, <b>mam-unified 0.9.4</b>는 생태·성장·텔레포트·도움말·보안을 맡습니다.',
    '<b>mam-obt-plus 1.0.0</b>은 이번 현장 요청을 반영한 모듈입니다. 채팅 채널, 진열대, 의뢰, 성장 상태창, 상자 정리, 레시피 테마 버튼, 관리자 도구, 한글 명령 등이 여기 있습니다.',
    '서버에는 antixray, WorldEdit, 운영 보조 모드 4종이 따로 있습니다. 클라이언트에는 필요 없습니다.',
@@ -924,7 +983,7 @@ page('tech','기계 (GregTech·AE2)','기계 분야의 주요 모드와 단계 �
    ['GregTech (gtceu)','전압 단계에 따라 올라가는 본격 공업. 광맥도 그렉텍입니다'],
    ['AE2 · ExtendedAE','디지털 저장과 자동 제작']
  ],'wrap1') + '<p>인벤토리 왼쪽 <b>기계</b> 테마 버튼으로 이 모드들의 레시피를 모아 봅니다.</p>'],
- ['시작은 기초 생산부터', '<p>기계 분야는 기초 생산부터 시작합니다. 마법과 함께 키워도 되고, 도중에 바꿔도 진행은 유지됩니다.</p>'],
+ ['시작은 기초 생산부터', '<p>'+L('tech-path','기술진행')+'에서 기계 경로를 고르고 기초 생산부터 시작합니다. 마법과 함께 키워도 실습 기록은 남습니다.</p>'],
  ['그렉텍 기계와 단계', '<p>그렉텍 기계 블록은 전압 접두어로 단계가 걸립니다. LV 기계는 LV 단계부터 쓰고, MV 이상은 기계 분야 단계가 필요합니다. HV부터는 기계 진영도 필요합니다.</p>' + W('단계가 모자라면 만들기·설치·사용이 막힙니다. 막힌 메시지가 나오면 '+C('/진영')+'과 성장 단계를 먼저 확인하세요.')],
  ['다음 단계로', '<p>단계는 '+L('exam','승급 시험')+'으로 올립니다.</p>']
 ]);
@@ -932,7 +991,7 @@ page('tech','기계 (GregTech·AE2)','기계 분야의 주요 모드와 단계 �
 /* ===== 마법 ===== */
 page('magic','마법 (Ars Nouveau·Iron\'s Spells·Botania 등)','마법 분야의 주요 모드와 주문 티어입니다.',[
  ['주요 모드', '<p>Ars Nouveau, Iron\'s Spells \'n Spellbooks, Botania, Blood Magic, Occultism, Mahou Tsukai가 들어 있습니다. 인벤토리 왼쪽 <b>마법</b> 테마 버튼으로 레시피를 모아 봅니다.</p>'],
- ['시작은 기초 활용부터', '<p>마법 분야는 기초 활용부터 시작합니다. MV를 마칠 때까지는 기계와 함께 키울 수 있습니다.</p>'],
+ ['시작은 기초 활용부터', '<p>'+L('tech-path','기술진행')+'에서 마법 시전이나 공방을 고릅니다. MV까지는 기계와 함께 키울 수 있습니다.</p>'],
  ['마법 미사일 티어', T(['주문','쓸 수 있는 때'],[
    ['마법 미사일 I','입문부터'],
    ['마법 미사일 II~III','마법 LV'],
@@ -953,6 +1012,7 @@ page('weapons','전투 무기 (총기·검·티어)','무기 사용 단계와 �
    ['마법 LV','마법 미사일 II~III'],
    ['마법 MV','마법 미사일 IV']
  ],'wrap1') + '<p>그 밖의 무기 단계는 밸런스 조정 중입니다. '+CHECK+'</p>'],
+ ['인챈트 장비', TIP(R097) + '<p>인챈트를 붙이는 작업은 기초 단계에서도 할 수 있습니다. 인챈트된 도구·무기·갑옷을 착용하거나 사용하는 데에는 기계 또는 마법 분야의 실제 <b>MV 자격</b>이 필요합니다.</p>'],
  ['숙련', UL([
    '무기는 쓸수록 숙련이 오릅니다.',
    '머스킷 숙련은 쏜 총 한 자루마다 따로 쌓입니다.',
@@ -963,6 +1023,15 @@ page('weapons','전투 무기 (총기·검·티어)','무기 사용 단계와 �
 ]);
 
 /* ---------- 순서 ---------- */
+P['user-commands'].secs.splice(1, 0, ['성장·이동·거래 명령', T(['명령어','설명'],[
+  [C('/체험퀘스트'),'서버 생활 체험 23장'],
+  [C('/기술진행'),'기계·마법 실습과 승급 준비 안내'],
+  [C('/추가능력치'),'채굴·이동 등 추가 능력치를 XP로 강화'],
+  [C('/귀환주문서'),'시작의 마을 귀환 주문서 받기'],
+  [C('/진열대 품목추가 &lt;가격&gt; [수량]'),'진열대에 판매 상품 추가'],
+  [C('/진열대 품목삭제 &lt;번호&gt;'),'진열대의 추가 상품 삭제'],
+  [C('/의뢰 품목 &lt;수량&gt; &lt;보상&gt; &lt;아이템 ID&gt;'),'아이템 ID로 의뢰 등록']
+ ],'wrap1')]);
 const ORDER = [];
 CATS.forEach(c => c.pages.forEach(id => { P[id].cat = c.id; ORDER.push(id); }));
 const CATMAP = {}; CATS.forEach(c => CATMAP[c.id] = c);
@@ -1000,10 +1069,11 @@ function card(href, ic, title, desc, em, key){
 
 function renderHome(){
   let h = '<section class="hero"><h1>M&M 오픈베타 가이드북</h1><p class="lead" style="margin:0">M&M은 Minecraft 1.20.1 Forge 모드팩 서버입니다. 같은 사냥터에서 출발해도 공장, 마법, 농사·요리 중 원하는 길로 성장할 수 있습니다. 처음이라면 아래 핵심 가이드부터 읽어 보세요.</p></section>';
+  h += '<div class="chips" style="margin-top:14px"><a class="chip" href="#release-notes">0.9.7 패치 노트</a><a class="chip" href="#tech-path">기술진행</a></div>';
   h += '<h2 class="sec-t">핵심 가이드</h2><div class="grid">'
     + card('#first-steps','1','처음 하는 일','시작 물품 확인부터 첫 사냥까지 순서대로','바로 가기',true)
-    + card('#connect','2','접속 방법 (Prism)','Prism Launcher 설치와 모드팩 가져오기','바로 가기',true)
-    + card('#growth-xp','3','경험치와 /성장','K키 상태창으로 체력·공격·방어 사기','바로 가기',true)
+    + card('#connect','2','접속 방법 (Prism)','모드팩 가져오기와 M&M 런처 업데이트','바로 가기',true)
+    + card('#growth-xp','3','경험치와 /성장','K에서 경험치로 능력치 올리기','바로 가기',true)
     + card('#structure','4','서버 구조 한눈에 보기','배포·성장·경제·채팅 흐름을 그림으로','바로 가기',true)
     + '</div>';
   h += '<h2 class="sec-t">처음 오셨다면</h2><div class="chips">'
