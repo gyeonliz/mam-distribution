@@ -319,6 +319,7 @@ page('connect','접속 방법 (Prism)','처음 한 번 Prism에 모드팩을 가
 ]);
 
 page('release-notes','패치 노트','버전별 변경 내역입니다. 접속할 때는 런처에서 운영 서버가 요구하는 버전을 확인하세요.',[
+ ['오픈 베타 0.9.9', '<p>'+L('tech-path','기술진행')+'의 마법 시전 IV 카드 A51·A52에서 마법 미사일 I 명중도 기록합니다. VIII과 I을 각각 맞히면 검수를 요청할 수 있습니다. 같은 레벨로 여러 번 맞히면 한 종류로 셉니다.</p><p><a href="'+RELEASES+'/tag/client-v0.9.9">0.9.9 GitHub 패치 내역</a></p>'],
  ['오픈 베타 0.9.8', TIP('운영 서버가 0.9.8을 적용하면 아래 채광 보상이 적용됩니다.') + UL([
    L('mining','채광')+'으로 얻는 생활 경험치를 광석 한 블록당 1에서 0.1로 낮췄습니다.',
    '다중 채광 도구로 한 번에 캐면 광석 보상 합계가 최대 1입니다. 9블록은 0.9, 10블록 이상은 1을 받습니다.'
@@ -1075,7 +1076,7 @@ function card(href, ic, title, desc, em, key){
 
 function renderHome(){
   let h = '<section class="hero"><h1>M&M 오픈베타 가이드북</h1><p class="lead" style="margin:0">M&M은 Minecraft 1.20.1 Forge 모드팩 서버입니다. 같은 사냥터에서 출발해도 공장, 마법, 농사·요리 중 원하는 길로 성장할 수 있습니다. 처음이라면 아래 핵심 가이드부터 읽어 보세요.</p></section>';
-  h += '<div class="chips" style="margin-top:14px"><a class="chip" href="#release-notes">0.9.8 패치 노트</a><a class="chip" href="#tech-path">기술진행</a></div>';
+  h += '<div class="chips" style="margin-top:14px"><a class="chip" href="#release-notes">0.9.9 패치 노트</a><a class="chip" href="#tech-path">기술진행</a></div>';
   h += '<h2 class="sec-t">핵심 가이드</h2><div class="grid">'
     + card('#first-steps','1','처음 하는 일','시작 물품 확인부터 첫 사냥까지 순서대로','바로 가기',true)
     + card('#connect','2','접속 방법 (Prism)','모드팩 가져오기와 M&M 런처 업데이트','바로 가기',true)
