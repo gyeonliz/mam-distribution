@@ -125,6 +125,19 @@ th{background:var(--surface-2);font-weight:700;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 td:first-child{white-space:nowrap}
 .tbl.wrap1 td:first-child{white-space:normal;min-width:110px}
+.tier-controls{display:flex;flex-wrap:wrap;gap:10px 14px;margin:12px 0}
+.tier-controls label{display:grid;gap:3px;font-size:13px;color:var(--muted)}
+.tier-controls .tier-query{flex:1 1 190px}
+.tier-controls input,.tier-controls select,.tier-more,.tier-broaden{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:7px 10px;min-width:0}
+.tier-table{table-layout:fixed}
+.tier-table th:first-child{width:38%}
+.tier-table th:nth-child(2){width:25%}
+.tier-table th,.tier-table td:first-child{white-space:normal}
+.tier-table td{overflow-wrap:anywhere}
+.tier-table small{display:block;color:var(--muted);margin-top:3px}
+.tier-status{font-size:13px;color:var(--muted)}
+.tier-new{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.tier-more,.tier-broaden{cursor:pointer}
 .call{border:1px solid;border-left-width:4px;border-radius:10px;padding:10px 14px;margin:14px 0;font-size:14.5px}
 .call-h{font-weight:700;font-size:13px;margin-bottom:2px}
 .call.warn{background:var(--warn-bg);border-color:var(--warn-line)}
@@ -231,6 +244,8 @@ svg .to{fill:var(--gold);font-size:12px;font-weight:700;font-family:"Noto Sans K
   </main>
 </div>
 
+<script src="./tier-catalog.js"></script>
+<script src="./tier-guide.js"></script>
 <script>
 (function(){
 "use strict";
@@ -250,7 +265,7 @@ const CATS = [
   {id:'start', b:'시스템', name:'시작하기', ic:'시', desc:'서버 정보, 접속, 조작, 첫날 할 일', pages:['server-info','connect','release-notes','controls','first-steps','report']},
   {id:'basics', b:'시스템', name:'기본 시스템', ic:'기', desc:'메뉴·HUD, 채팅, 도움말, 우편·은행', pages:['menu-hud','chat','help-commands','mail-bank']},
   {id:'economy', b:'시스템', name:'경제', ic:'경', desc:'지갑과 상점, 유저 간 거래·진열대·의뢰', pages:['wallet-shop','trade','stand','bounty']},
-  {id:'growth', b:'시스템', name:'성장', ic:'성', desc:'경험치, 기술 실습, 분야 단계와 진영, 승급 시험', pages:['growth-xp','stages','tech-path','exam']},
+  {id:'growth', b:'시스템', name:'성장', ic:'성', desc:'경험치, 기술 실습, 분야 단계와 진영, 승급 시험', pages:['growth-xp','stages','tier-guide','tech-path','exam']},
   {id:'travel', b:'시스템', name:'이동', ic:'이', desc:'역마, 텔레포트, 선착장', pages:['horse','teleport','harbor']},
   {id:'commands', b:'시스템', name:'명령어 목록', ic:'명', desc:'일반 유저용 안내 명령', pages:['user-commands']},
   {id:'structure', b:'시스템', name:'서버 구조', ic:'구', desc:'배포·성장·경제·채팅 흐름을 그림으로', pages:['structure']},
@@ -691,7 +706,38 @@ page('stages','분야 단계·진영','기계와 마법 분야의 단계, 그리
    '진영을 고르기 전에 받은 합격은 그대로 남습니다.',
    C('/진영')+'으로 보거나 고르고, '+C('/진영점수')+'로 진영 경쟁 점수를 봅니다.'
  ]) + W('진영을 바꾸는 규칙은 아직 공지되지 않았습니다. 고르기 전에 운영진 공지를 확인하세요. '+CHECK)],
- ['단계는 어떻게 오르나', '<p>'+L('tech-path','기술진행')+'에서 실습을 이어 가고, 실제 단계는 '+L('exam','승급 시험')+'으로 올립니다.</p>']
+ ['단계는 어떻게 오르나', '<p>'+L('tech-path','기술진행')+'에서 실습을 이어 가고, 실제 단계는 '+L('exam','승급 시험')+'으로 올립니다. 승급 후 쓸 수 있는 주문과 장비는 '+L('tier-guide','승급별 마법·장비표')+'에서 확인하세요.</p>']
+]);
+
+page('tier-guide','승급별 마법·장비표','내 분야 단계에서 시전할 수 있는 주문 레벨과 사용할 수 있는 장비를 찾아보세요.',[
+ ['단계별 조회', '<p>'+C('/기술진행')+' 화면 상단에서 내 기계·마법 자격을 확인한 뒤 아래에서 단계를 고르세요. 주문이나 장비 하나의 해금 순서를 보려면 <b>전체 단계</b>를 선택하세요.</p><p>아이언스 표는 해당 레벨의 주문을 이미 보유했을 때의 <b>시전 자격</b>입니다. 고레벨 두루마리의 실제 획득과 마법책 각인 가능 범위는 운영 월드에서 확인 중입니다.</p><div id="tier-lookup"></div>'],
+ ['승급마다 열리는 장비 예시', T(['분야 단계','마법 미사일 최대 레벨','새로 쓸 수 있는 장비 예시'],[
+   ['기초','I','바닐라 다이아몬드 검, 머스킷'],
+   ['LV','III','다이아몬드 흉갑, 그렉텍 다이아몬드 검'],
+   ['MV','IV','인챈트된 다이아몬드 흉갑, 마법사의 마도서(마법)'],
+   ['HV','VI','네더라이트 흉갑'],
+   ['EV','VII','대마법사의 마도서(마법)'],
+   ['IV','IX','테라스틸 흉갑'],
+   ['LuV','X','멸종의 창(선택한 진영 LuV)']
+ ],'wrap1') + '<p>마법 미사일 열은 마법 분야 기준입니다. 예를 들어 마법 MV에서 I~IV를 쓸 수 있고, 마법 HV로 승급하면 V·VI가 추가됩니다.</p>'],
+ ['분야와 진영 조건', T(['표시','적용 기준'],[
+   ['공통','기계와 마법 중 높은 단계를 봅니다. 공통 전투 무기 중 HV 이상을 요구하는 무기는 선택한 진영의 실제 단계가 기준입니다.'],
+   ['기계 / 마법','표에 적힌 분야의 단계를 사용합니다. HV 이상을 요구하는 주문이나 장비는 그 분야의 진영도 선택해야 합니다.'],
+   ['주문 레벨','로마 숫자는 주문 자체의 레벨입니다. 마법 분야 단계가 오르면 같은 주문에서도 시전할 수 있는 레벨이 늘어납니다.'],
+   ['장비','제작·착용·공격 조건이 다를 수 있습니다. 근접 공격용 도구의 무기 단계는 생물을 공격할 때 적용됩니다. 인챈트된 방어구·내구도 장비·등급 도구에는 기계 또는 마법 MV 자격도 필요합니다. 총기와 탄약은 각각 자격을 확인하세요.']
+ ],'wrap1') + '<p>0.9.10·0.9.11 배포 기본 설정 기준입니다. 실제 플레이에는 주문 습득, 마나, 탄약 등 각 모드의 조건과 운영 서버의 개별 설정도 적용됩니다. '+L('stages','분야 단계와 진영 선택')+'</p>'],
+ ['아르스 조합 주문', '<p>조합에 들어간 모든 글리프와 손에 든 마도서의 조건을 함께 만족해야 합니다. <b>투사체 → 피해</b>는 기초부터, 여기에 <b>증폭</b>을 붙이는 것은 마법 MV부터 가능합니다. 피해 글리프 하나에는 증폭을 최대 두 번 붙일 수 있습니다.</p>' + T(['공격 주문에 넣는 글리프','필요한 마법 단계'],[
+   ['관통','HV'],['광역화 · 분열 · 폭발','EV'],['잔류','IV']
+ ]) + '<p>예를 들어 관통은 일반 조합에서 MV에 열리지만, <b>투사체 → 관통 → 피해</b>에는 HV와 마법 진영이 필요합니다. 폭발은 그 자체가 공격 글리프여서 EV부터 쓸 수 있습니다.</p>'],
+ ['마법 공방과 의식', T(['단계','열리는 작업 예시'],[
+   ['LV','보타니아 룬 제단을 설치하고 사용할 수 있습니다. 블러드 매직의 Ⅱ단계 혈제단이 열립니다.'],
+   ['마법 MV','오컬티즘에서 물품 운반·청소를 맡는 폴리오트를 소환할 수 있습니다.'],
+   ['마법 HV','분쇄 폴리오트 소환, Ⅲ단계 혈제단, 보타니아 엑소플레임이 열립니다.'],
+   ['마법 EV','분쇄 지니 소환, Ⅳ단계 혈제단, 보타니아 알프하임 포털을 사용할 수 있습니다.'],
+   ['마법 IV','Ⅴ단계 혈제단이 열립니다.'],
+   ['마법 LuV','Ⅵ단계 혈제단이 열립니다.'],
+   ['미개방','오컬티즘 채굴 정령 및 시간·날씨 변경 의식은 모든 단계에서 잠겨 있습니다.']
+ ],'wrap1')]
 ]);
 
 page('tech-path','기술진행','기계·마법의 다음 실습과 승급 준비를 확인하는 연계 안내입니다.',[
@@ -715,7 +761,7 @@ page('tech-path','기술진행','기계·마법의 다음 실습과 승급 준�
 ]);
 
 page('exam','승급 시험','분야 단계를 올리는 시험입니다.',[
- ['시험 방식', '<p>단계는 승급 시험으로 올라갑니다(기계·마법 같음). 첫 시험은 그 단계에 처음 도달한 분의 의견을 듣고 만듭니다.</p>'],
+ ['시험 방식', '<p>단계는 승급 시험으로 올라갑니다(기계·마법 같음). 첫 시험은 그 단계에 처음 도달한 분의 의견을 듣고 만듭니다. '+L('tier-guide','승급별 마법·장비표')+'에서 다음 단계에 열리는 주문과 장비를 확인하세요.</p>'],
  ['신청하는 법', OL([
    '디스코드 <b>건의사항 및 피드백</b> 채널에 남깁니다.',
    '게임 닉네임, 분야, 도달한 단계를 적습니다.',
@@ -1016,7 +1062,7 @@ page('magic','마법 (Ars Nouveau·Iron\'s Spells·Botania 등)','마법 분야�
    ['마법 미사일 I','입문부터'],
    ['마법 미사일 II~III','마법 LV'],
    ['마법 미사일 IV','마법 MV']
- ]) + '<p>주문 시전, 글리프, 의식 시작에도 단계 잠금이 걸립니다. 피해 글리프의 증폭은 2번까지 겹칠 수 있습니다.</p>'],
+ ]) + '<p>'+L('tier-guide','승급별 마법·장비표')+'에서 다른 주문과 마법 미사일의 상위 레벨도 확인하세요. 피해 글리프의 증폭은 2번까지 겹칠 수 있습니다.</p>'],
  ['알려진 문제', UL([
    '마법 미사일 VII이 일부 일반 야생 몹에게 의도보다 약하게 들어갑니다.',
    '대마법사 마도서에서 투사체 → 피해 → 증폭 → 증폭 조합이 막힙니다.'
@@ -1031,7 +1077,7 @@ page('weapons','전투 무기 (총기·검·티어)','무기 사용 단계와 �
    ['입문','철검, 일반 활, 머스킷, 연발 머스킷, 마법 미사일 I'],
    ['마법 LV','마법 미사일 II~III'],
    ['마법 MV','마법 미사일 IV']
- ],'wrap1') + '<p>그 밖의 무기 단계는 밸런스 조정 중입니다. '+CHECK+'</p>'],
+ ],'wrap1') + '<p>'+L('tier-guide?kind=equipment','승급별 장비 목록')+'에서 무기 이름과 사용 조건을 찾아보세요.</p>'],
  ['인챈트 장비', TIP(R097) + '<p>인챈트를 붙이는 작업은 기초 단계에서도 할 수 있습니다. 인챈트된 도구·무기·갑옷을 착용하거나 사용하는 데에는 기계 또는 마법 분야의 실제 <b>MV 자격</b>이 필요합니다.</p>'],
  ['숙련', UL([
    '무기는 쓸수록 숙련이 오릅니다.',
@@ -1060,6 +1106,7 @@ const CATMAP = {}; CATS.forEach(c => CATMAP[c.id] = c);
 const strip = h => h.replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const INDEX = [];
 ORDER.forEach(id => { const p = P[id]; INDEX.push({href:'#'+id, title:p.title, sub:CATMAP[p.cat].name, text:strip(p.desc+' '+p.secs.map(s=>s[0]+' '+s[1]).join(' '))}); });
+if (window.MAMTierGuide) INDEX.find(it => it.href === '#tier-guide').text += ' ' + MAMTierGuide.searchText;
 CATS.forEach(c => INDEX.push({href:'#cat-'+c.id, title:c.name, sub:'분류', text:c.desc}));
 INDEX.push({href:'#community', title:'유저 정보공유', sub:'게시판', text:'팁 공략 질문 답변 자유 공유'});
 
@@ -1089,7 +1136,7 @@ function card(href, ic, title, desc, em, key){
 
 function renderHome(){
   let h = '<section class="hero"><h1>M&M 오픈베타 가이드북</h1><p class="lead" style="margin:0">M&M은 Minecraft 1.20.1 Forge 모드팩 서버입니다. 같은 사냥터에서 출발해도 공장, 마법, 농사·요리 중 원하는 길로 성장할 수 있습니다. 처음이라면 아래 핵심 가이드부터 읽어 보세요.</p></section>';
-  h += '<div class="chips" style="margin-top:14px"><a class="chip" href="#release-notes">0.9.11 패치 노트</a><a class="chip" href="#tech-path">기술진행</a></div>';
+  h += '<div class="chips" style="margin-top:14px"><a class="chip" href="#release-notes">0.9.11 패치 노트</a><a class="chip" href="#tech-path">기술진행</a><a class="chip" href="#tier-guide">승급별 마법·장비표</a></div>';
   h += '<h2 class="sec-t">핵심 가이드</h2><div class="grid">'
     + card('#first-steps','1','처음 하는 일','시작 물품 확인부터 첫 사냥까지 순서대로','바로 가기',true)
     + card('#connect','2','접속 방법 (Prism)','모드팩 가져오기와 M&M 런처 업데이트','바로 가기',true)
@@ -1138,7 +1185,8 @@ function footer(){
 }
 
 function route(){
-  const id = (location.hash.replace(/^#\/?/,'') || 'home');
+  const fragment = location.hash.replace(/^#\/?/,'');
+  const id = fragment.startsWith('tier-guide?') ? 'tier-guide' : (fragment || 'home');
   const boardRoute = /^community(?:\/[A-Za-z0-9_-]{1,80})?$/.test(id);
   const wasBoard = !community.hidden;
   community.hidden = !boardRoute;
@@ -1164,6 +1212,11 @@ function route(){
   if (id.indexOf('cat-') === 0 && CATMAP[id.slice(4)]) renderCat(CATMAP[id.slice(4)]);
   else if (P[id]) renderPage(P[id]);
   else renderHome();
+  if (id === 'tier-guide') {
+    const lookup = document.getElementById('tier-lookup');
+    if (window.MAMTierGuide) MAMTierGuide.mount(lookup, new URLSearchParams(fragment.split('?')[1]));
+    else lookup.textContent = '목록을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
+  }
   const curCat = P[id] ? P[id].cat : (id.indexOf('cat-')===0 ? id.slice(4) : null);
   if (curCat) { const d = side.querySelector('details[data-cat="'+curCat+'"]'); if (d) d.open = true; }
   window.scrollTo(0,0);
@@ -1203,7 +1256,9 @@ function search(){
     let snip = pos >= 0 ? it.text.substr(Math.max(0,pos-28), 90) : it.text.substr(0,90);
     snip = esc(snip);
     words.forEach(w => { if (!w) return; const re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'); snip = snip.replace(re, m => '<mark>'+m+'</mark>'); });
-    res.push({it, score, snip});
+    const hit = it.href === '#tier-guide' && !tl.includes(v)
+      ? {...it, href:'#tier-guide?q='+encodeURIComponent(v)} : it;
+    res.push({it:hit, score, snip});
   });
   res.sort((a,b) => b.score - a.score);
   sr.innerHTML = res.length ? res.slice(0,12).map(r => '<a href="'+r.it.href+'"><b>'+esc(r.it.title)+' <small style="color:var(--muted);font-weight:400">· '+r.it.sub+'</small></b><span>'+(r.snip.length?'… '+r.snip+' …':'')+'</span></a>').join('') : '<div class="none">찾는 내용이 없습니다. 다른 낱말로 검색해 보세요.</div>';
