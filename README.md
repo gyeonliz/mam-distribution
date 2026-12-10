@@ -8,6 +8,8 @@
 2. Releases의 `MAM-Launcher-Windows-x64.zip`을 내려받아 압축을 풀고 `Start-MAM.exe`를 실행합니다.
 3. **새로고침 → 업데이트**로 `play.mamcraft.com`의 요구 버전을 적용한 뒤 **게임 시작**을 누릅니다. 설치본이 여러 개면 **설치본 변경**에서 직접 고를 수 있습니다.
 
+0.9.13부터는 런처 **1.0.2 이상**을 사용하세요. 새 런처가 서버 버전에 맞춰 TiledCauldron을 설치합니다.
+
 게임은 Minecraft 1.20.1, Forge 47.4.29, 64비트 Java 17을 사용합니다. 업데이트는 게임이 종료된 상태에서 진행하세요. [자세한 접속 방법](https://gyeonliz.github.io/mam-distribution/#connect)
 
 ## 배포

@@ -13,6 +13,7 @@ from zipfile import BadZipFile, ZipFile
 
 REPOSITORY = 'https://github.com/gyeonliz/mam-distribution'
 DOWNLOADS = REPOSITORY + '/releases/download'
+RELEASES_API = 'https://api.github.com/repos/gyeonliz/mam-distribution/releases'
 MANIFEST = REPOSITORY + '/releases/latest/download/mam-release.json'
 VERSION = r'(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}'
 MOD = re.compile(r'mam-modpack-(' + VERSION + r')\.jar')
@@ -47,8 +48,8 @@ def asset(record, name, maximum):
     return record
 
 
-def read_manifest():
-    with get(MANIFEST) as response:
+def read_manifest(source=MANIFEST):
+    with get(source) as response:
         manifest = read_json(response, MAX_NOTES)
     if not isinstance(manifest, dict) or manifest.get('schema') != 1:
         raise ValueError('배포 목록 형식이 올바르지 않아요.')
@@ -97,6 +98,14 @@ def read_notes(path):
                    or any(not isinstance(text, str) or not text for text in entry) for entry in changes)):
         raise ValueError('업데이트 안내 항목 형식이 올바르지 않아요.')
     return notes
+
+
+def download_notes(tag, record, filename):
+    asset(record, filename, MAX_NOTES)
+    with TemporaryDirectory(prefix='mam-release-notes-') as tmp:
+        file = Path(tmp) / filename
+        fetch(tag, record, file)
+        return read_notes(file)
 
 
 def install_notes(data, manifest):
