@@ -32,7 +32,7 @@ def package(path):
     if file_record(runtime_path)['sha256'] != PYTHON_SHA:
         raise ValueError(f'Python 실행 환경 SHA-256 검증 실패: {runtime_path}')
     files = ['Start-MAM.cmd', 'README.md', 'launcher/window.py', 'launcher/release.py',
-             'launcher/index.html', 'launcher/launcher.js', 'launcher/launcher.css', 'launcher/panel.png']
+             'launcher/server_update.py', 'launcher/index.html', 'launcher/launcher.js', 'launcher/launcher.css', 'launcher/panel.png']
     with ZipFile(runtime_path) as runtime, ZipFile(path, 'w', ZIP_DEFLATED) as archive:
         for name in files:
             archive.write(ROOT / name, name)
